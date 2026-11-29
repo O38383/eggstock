@@ -3032,6 +3032,15 @@ async def run_discord_bot():
 
 
 async def main():
+    # 0. Strip UTF-8 BOM from sitemap.xml if present (Google rejects BOM in XML)
+    import codecs
+    sitemap_path = WEBSITE_DIR / "sitemap.xml"
+    if sitemap_path.exists():
+        raw = sitemap_path.read_bytes()
+        if raw[:3] == codecs.BOM_UTF8:
+            sitemap_path.write_bytes(raw[3:])
+            log.info("Stripped UTF-8 BOM from sitemap.xml")
+
     # 1. Start Web Server FIRST so website is immediately available
     await start_web_app()
     # 2. Launch background pollers
