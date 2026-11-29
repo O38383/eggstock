@@ -2590,7 +2590,6 @@ async def handle_sitemap(request):
             body=raw,
             headers={
                 "Content-Type": "application/xml; charset=utf-8",
-                "X-BOM-Stripped": "true",
             },
         )
     return web.Response(status=404, text="Sitemap not found")
