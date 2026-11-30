@@ -22,7 +22,7 @@
 <!-- Open Graph / Discord Embed -->
 <meta property="og:type" content="article"/>
 <meta property="og:url" content="https://www.eggstock.xyz/event"/>
-<meta property="og:title" content="❄️ Steal An Egg Event Hub — Update 15 Frozen Awakening &amp; Admin Abuse #15 (Nov 28, 2026)"/>
+<meta property="og:title" content="❄️ Steal An Egg Event Hub — Update 15 Frozen Awakening &amp; Admin Abuse #15 (Nov 30, 2026)"/>
 <meta property="og:description" content="Live Update 15 Frozen Awakening launch countdown (Sat Nov 28 @ 15:00 UTC, runs through Dec 2), Admin Abuse #15 2x Luck timer &amp; biome guide."/>
 <meta property="og:image" content="https://www.eggstock.xyz/images/branding/banner.png"/>
 <meta property="og:image:secure_url" content="https://www.eggstock.xyz/images/branding/banner.png"/>
@@ -35,7 +35,7 @@
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:url" content="https://www.eggstock.xyz/event"/>
-<meta name="twitter:title" content="❄️ Steal An Egg Event Hub — Update 15 Frozen Awakening &amp; Admin Abuse #15 (Nov 28, 2026)"/>
+<meta name="twitter:title" content="❄️ Steal An Egg Event Hub — Update 15 Frozen Awakening &amp; Admin Abuse #15 (Nov 30, 2026)"/>
 <meta name="twitter:description" content="Live Update 15 Frozen Awakening countdown (15:00 UTC / 10 AM EST / 3 PM GMT / 8:30 PM IST) and Admin Abuse #15 2x Luck schedule."/>
 <meta name="twitter:image" content="https://www.eggstock.xyz/images/branding/banner.png"/>
 
@@ -51,8 +51,29 @@
 <!-- Google Verification, Monetag & AdSense -->
 <meta name="google-site-verification" content="google2dcf6b5ce2c3be8e"/>
 <meta name="monetag" content="854b35e3fcba804363de728b93c3565c"/>
-<!-- Monetag Onclick Popunder (Zone: 12084958) -->
-<script>(function(s){s.dataset.zone='12084958',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+<!-- Monetag Onclick Popunder (Zone: 12084958) with Smart Session Capping (1 pop / 2 hrs) -->
+<script>
+(function(){
+  try {
+    var k = 'es_pop_last';
+    var last = parseInt(localStorage.getItem(k) || '0', 10);
+    if (Date.now() - last > 7200000) {
+      var s = document.createElement('script');
+      s.dataset.zone = '12084958';
+      s.src = 'https://al5sm.com/tag.min.js';
+      ([document.documentElement, document.body].filter(Boolean).pop().appendChild(s));
+      window.addEventListener('click', function(){
+        try { localStorage.setItem(k, Date.now()); } catch(e){}
+      }, { once: true, passive: true });
+    }
+  } catch(e) {
+    var s = document.createElement('script');
+    s.dataset.zone = '12084958';
+    s.src = 'https://al5sm.com/tag.min.js';
+    ([document.documentElement, document.body].filter(Boolean).pop().appendChild(s));
+  }
+})();
+</script>
 <!-- Monetag In-Page Push (Zone: 12084963) -->
 <script>(function(s){s.dataset.zone='12084963',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 <!-- Monetag Push Notifications (Zone: 12093388) -->
@@ -75,10 +96,10 @@
       "@type": "WebPage",
       "@id": "https://www.eggstock.xyz/event#webpage",
       "url": "https://www.eggstock.xyz/event",
-      "name": "Roblox Steal An Egg Event Hub (November 28, 2026) — Update 15 Frozen Awakening & Admin Abuse #15",
+      "name": "Roblox Steal An Egg Event Hub (November 30, 2026) — Update 15 Frozen Awakening & Admin Abuse #15",
       "description": "Live launch countdowns, release timezones, and verified schedules for Update 15 Frozen Awakening (Nov 28 - Dec 2), Admin Abuse #15 2x Luck, and Alien Lagoon.",
       "datePublished": "2026-09-24T00:00:00+00:00",
-      "dateModified": "2026-11-28T03:45:00+00:00"
+      "dateModified": "2026-11-30T07:00:00+00:00"
     },
     {
       "@type": "BreadcrumbList",
@@ -107,7 +128,7 @@
           "name": "When does Update 15 (Frozen Awakening) release in Steal An Egg?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Update 15 (Frozen Awakening) launches on Saturday, November 28, 2026 at 15:00 UTC (10:00 AM EST / 7:00 AM PST / 3:00 PM GMT / 8:30 PM IST), right after Admin Abuse #15, and runs through December 2, 2026 with a limited-time Frozen/Ice Biome event."
+            "text": "Update 15 (Frozen Awakening) launches on Saturday, November 30, 2026 at 15:00 UTC (10:00 AM EST / 7:00 AM PST / 3:00 PM GMT / 8:30 PM IST), right after Admin Abuse #15, and runs through December 2, 2026 with a limited-time Frozen/Ice Biome event."
           }
         },
         {

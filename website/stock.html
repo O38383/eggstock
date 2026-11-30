@@ -35,7 +35,7 @@
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:url" content="https://www.eggstock.xyz/"/>
-<meta name="twitter:title" content="⚡ Steal An Egg Live Stock &amp; Egg Notifier | Update 15 Frozen Awakening (Nov 28, 2026)"/>
+<meta name="twitter:title" content="⚡ Steal An Egg Live Stock &amp; Egg Notifier | Update 15 Frozen Awakening (Nov 30, 2026)"/>
 <meta name="twitter:description" content="🔥 Official #1 Steal An Egg Stock tracker &amp; egg notifier. Real-time Secret &amp; Divine spawn alerts, wave countdown predictions, 2x Luck event tracker, and pet values. Free 24/7 at EggStock.xyz"/>
 <meta name="twitter:image" content="https://www.eggstock.xyz/images/branding/banner.png"/>
 
@@ -83,13 +83,13 @@
       "@type": "WebPage",
       "@id": "https://www.eggstock.xyz/#webpage",
       "url": "https://www.eggstock.xyz/",
-      "name": "Steal An Egg Stock Radar | Live Spawn Waves & Drops (November 23, 2026)",
+      "name": "Steal An Egg Stock Radar | Live Spawn Waves & Drops (November 30, 2026)",
       "description": "Live 24/7 spawn tracker and stock radar for Roblox Steal An Egg. Real-time Secret and Divine spawn alerts, wave countdown predictions, 2x luck event tracking, and pet tier list.",
       "isPartOf": {
         "@id": "https://www.eggstock.xyz/#website"
       },
       "datePublished": "2026-09-24T00:00:00+00:00",
-      "dateModified": "2026-11-23T07:00:00+00:00",
+      "dateModified": "2026-11-30T07:00:00+00:00",
       "inLanguage": "en"
     },
     {
@@ -236,8 +236,29 @@
 <!-- Google Verification, Monetag & AdSense -->
 <meta name="google-site-verification" content="google2dcf6b5ce2c3be8e"/>
 <meta name="monetag" content="854b35e3fcba804363de728b93c3565c"/>
-<!-- Monetag Onclick Popunder (Zone: 12084958) -->
-<script>(function(s){s.dataset.zone='12084958',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+<!-- Monetag Onclick Popunder (Zone: 12084958) with Smart Session Capping (1 pop / 2 hrs) -->
+<script>
+(function(){
+  try {
+    var k = 'es_pop_last';
+    var last = parseInt(localStorage.getItem(k) || '0', 10);
+    if (Date.now() - last > 7200000) {
+      var s = document.createElement('script');
+      s.dataset.zone = '12084958';
+      s.src = 'https://al5sm.com/tag.min.js';
+      ([document.documentElement, document.body].filter(Boolean).pop().appendChild(s));
+      window.addEventListener('click', function(){
+        try { localStorage.setItem(k, Date.now()); } catch(e){}
+      }, { once: true, passive: true });
+    }
+  } catch(e) {
+    var s = document.createElement('script');
+    s.dataset.zone = '12084958';
+    s.src = 'https://al5sm.com/tag.min.js';
+    ([document.documentElement, document.body].filter(Boolean).pop().appendChild(s));
+  }
+})();
+</script>
 <!-- Monetag In-Page Push (Zone: 12084963) -->
 <script>(function(s){s.dataset.zone='12084963',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 <!-- Monetag Push Notifications (Zone: 12093388) -->

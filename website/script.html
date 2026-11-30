@@ -13,7 +13,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
 <title>⚡ Steal An Egg Script Pastebin 2026: Keyless Auto Farm, Egg ESP &amp; Speed Glitch | EggStock</title>
-<meta name="description" content="Verified working Steal An Egg script pastebin (November 23, 2026). Free keyless Limbo Hub v3 loadstring for Delta, Arceus X, Codex, Solara &amp; Hydrogen: Auto Steal Secret Eggs, Biome ESP, Infinite Speed &amp; Instant Wave Notifier!"/>
+<meta name="description" content="Verified working Steal An Egg script pastebin (November 30, 2026). Free keyless Limbo Hub v3 loadstring for Delta, Arceus X, Codex, Solara &amp; Hydrogen: Auto Steal Secret Eggs, Biome ESP, Infinite Speed &amp; Instant Wave Notifier!"/>
 <meta name="keywords" content="steal an egg script, steal an egg script pastebin 2026, steal an egg script pastebin, steal an egg auto farm, steal an egg loadstring, limbo hub steal an egg, steal an egg egg esp, delta executor steal an egg, arceus x steal an egg, steal an egg speed script, steal an egg keyless script, eggstock script"/>
 <meta name="author" content="EggStock"/>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
@@ -93,7 +93,7 @@
         "@id": "https://www.eggstock.xyz/#website"
       },
       "datePublished": "2026-09-24T00:00:00+00:00",
-      "dateModified": "2026-11-23T07:00:00+00:00",
+      "dateModified": "2026-11-30T07:00:00+00:00",
       "inLanguage": "en"
     },
     {
@@ -248,8 +248,29 @@
 <!-- Google Verification, Monetag & AdSense -->
 <meta name="google-site-verification" content="google2dcf6b5ce2c3be8e"/>
 <meta name="monetag" content="854b35e3fcba804363de728b93c3565c"/>
-<!-- Monetag Onclick Popunder (Zone: 12084958) -->
-<script>(function(s){s.dataset.zone='12084958',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+<!-- Monetag Onclick Popunder (Zone: 12084958) with Smart Session Capping (1 pop / 2 hrs) -->
+<script>
+(function(){
+  try {
+    var k = 'es_pop_last';
+    var last = parseInt(localStorage.getItem(k) || '0', 10);
+    if (Date.now() - last > 7200000) {
+      var s = document.createElement('script');
+      s.dataset.zone = '12084958';
+      s.src = 'https://al5sm.com/tag.min.js';
+      ([document.documentElement, document.body].filter(Boolean).pop().appendChild(s));
+      window.addEventListener('click', function(){
+        try { localStorage.setItem(k, Date.now()); } catch(e){}
+      }, { once: true, passive: true });
+    }
+  } catch(e) {
+    var s = document.createElement('script');
+    s.dataset.zone = '12084958';
+    s.src = 'https://al5sm.com/tag.min.js';
+    ([document.documentElement, document.body].filter(Boolean).pop().appendChild(s));
+  }
+})();
+</script>
 <!-- Monetag In-Page Push (Zone: 12084963) -->
 <script>(function(s){s.dataset.zone='12084963',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 <!-- Monetag Push Notifications (Zone: 12093388) -->
