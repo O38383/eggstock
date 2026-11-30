@@ -19,18 +19,6 @@
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.eggstock.xyz/predictions</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>always</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://www.eggstock.xyz/pro</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>hourly</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
     <loc>https://www.eggstock.xyz/notifier</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>always</changefreq>
