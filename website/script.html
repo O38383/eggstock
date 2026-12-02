@@ -245,16 +245,13 @@
 }
 </script>
 
-<!-- Google Verification, Monetag & AdSense -->
+<!-- Google Verification & Monetag -->
 <meta name="google-site-verification" content="google2dcf6b5ce2c3be8e"/>
 <meta name="monetag" content="854b35e3fcba804363de728b93c3565c"/>
 <!-- Monetag Onclick Popunder (Zone: 12084958) -->
 <script>(function(s){s.dataset.zone='12084958',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 <!-- Monetag Push Notifications (Zone: 12093388) -->
 <script src="https://5gvci.com/act/files/tag.min.js?z=12093388" data-cfasync="false" async></script>
-<meta name="google-adsense-account" content="ca-pub-3496166469031307"/>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3496166469031307" crossorigin="anonymous"></script>
-
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet"/>
@@ -560,15 +557,48 @@
                             <span class="w-2.5 h-2.5 rounded-full bg-green-500 inline-block"></span>
                             <strong class="text-slate-300 ml-1">loader.lua (Limbo Hub)</strong>
                         </span>
-                        <span class="text-[#00f0ff] font-bold">Update 7 Compatible</span>
+                        <span id="script-lock-pill" class="text-[#fbff00] font-bold">🔒 SPONSOR LOCKED</span>
                     </div>
-                    <pre class="font-mono text-xs sm:text-sm text-[#00ff66] overflow-x-auto whitespace-pre-wrap break-all select-all font-semibold py-1.5" id="script-code-box">loadstring(game:HttpGet("https://limbohub.my.id/loader.lua"))()</pre>
+                    <pre class="font-mono text-xs sm:text-sm text-[#00ff66] overflow-x-auto whitespace-pre-wrap break-all font-semibold py-1.5 blur-[4px] select-none transition-all duration-300" id="script-code-box">loadstring(game:HttpGet("https://••••••••••••••••••••/loader.lua"))()</pre>
                 </div>
 
-                <!-- 1-Click Copy Button -->
-                <button onclick="copyLimboScript()" id="btn-copy-script" class="w-full bg-[#fbff00] hover:bg-yellow-300 text-black font-display font-black text-sm sm:text-base uppercase py-3.5 px-4 neo-btn flex items-center justify-center gap-2 cursor-pointer shadow-[3px_3px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 transition-all">
+                <!-- Step 1: Sponsor Direct Link Unlock Gate (Unblocked Native <a>) -->
+                <div id="script-unlock-gate" class="space-y-2">
+                    <a id="btn-unlock-script" href="https://uplcm.com/4/12150650" target="_blank" rel="noopener noreferrer" onclick="startScriptSponsorTask(this)" class="w-full bg-[#fbff00] hover:bg-white text-black font-display font-black text-sm sm:text-base uppercase py-3.5 px-4 neo-btn flex items-center justify-center gap-2 no-underline cursor-pointer shadow-[3px_3px_0px_#000] border-2 border-black transition-all">
+                        <span class="material-symbols-outlined text-[20px]">lock_open</span>
+                        <span>🔓 UNLOCK &amp; COPY KEYLESS SCRIPT ↗</span>
+                    </a>
+                    <div class="text-[10px] font-mono text-slate-400 text-center">
+                        Free 1-Step Sponsor Check • Unlocks Limbo Hub Loadstring for 24 Hours
+                    </div>
+                </div>
+
+                <!-- Countdown Verification Box (hidden initially) -->
+                <div id="script-verifying-box" class="hidden bg-[#07090e] border-2 border-[#fbff00] p-3.5 text-center space-y-2.5 shadow-[3px_3px_0px_#000]">
+                    <div class="flex items-center justify-center gap-2 text-xs font-mono text-[#fbff00] font-black">
+                        <span class="material-symbols-outlined text-[18px] animate-spin text-[#fbff00]" id="script-verify-spinner">sync</span>
+                        <span id="script-countdown-text">Verifying Sponsor Offer (15s)...</span>
+                    </div>
+                    <div class="w-full bg-slate-800 h-2.5 border border-black overflow-hidden">
+                        <div id="script-progress-bar" class="bg-gradient-to-r from-[#fbff00] via-[#00f0ff] to-[#00ff66] h-full w-0 transition-all duration-1000"></div>
+                    </div>
+                    <p class="text-[10px] font-mono text-slate-400">
+                        View the sponsor offer in the opened tab for <strong id="script-sec" class="text-[#fbff00]">15</strong>s — script unlocks automatically!
+                    </p>
+                    <div class="flex items-center gap-2">
+                        <a id="btn-reopen-script-offer" href="https://uplcm.com/4/12150650" target="_blank" rel="noopener noreferrer" onclick="updateSponsorHref(this)" class="flex-1 bg-[#181d2c] hover:bg-[#23293d] text-slate-300 font-display font-bold text-[10px] uppercase py-2 neo-btn border border-black flex items-center justify-center gap-1 no-underline">
+                            <span class="material-symbols-outlined text-[13px]">open_in_new</span> Re-open Offer
+                        </a>
+                        <button onclick="fastUnlockScriptPass()" class="flex-1 bg-[#fbff00] hover:bg-white text-black font-display font-black text-[10px] uppercase py-2 neo-btn border border-black shadow-[2px_2px_0px_#000] flex items-center justify-center gap-1 cursor-pointer">
+                            <span class="material-symbols-outlined text-[13px]">bolt</span> Unlock Script ⚡
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 1-Click Copy Button (Shown Once Unlocked) -->
+                <button onclick="copyLimboScript()" id="btn-copy-script" class="hidden w-full bg-[#00ff66] hover:bg-emerald-400 text-black font-display font-black text-sm sm:text-base uppercase py-3.5 px-4 neo-btn flex items-center justify-center gap-2 cursor-pointer shadow-[3px_3px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 transition-all">
                     <span class="material-symbols-outlined text-[22px]">content_copy</span>
-                    <span id="copy-btn-text">📋 COPY SCRIPT (KEYLESS)</span>
+                    <span id="copy-btn-text">📋 COPY UNLOCKED SCRIPT (KEYLESS)</span>
                 </button>
 
                 <!-- 4 Core Feature Badges -->
@@ -1475,8 +1505,7 @@
                 <li><a href="/contact" class="text-white hover:text-[#00f0ff] font-bold transition-colors">Contact Us</a></li>
                 <li><a href="/privacy" class="hover:text-white transition-colors">Privacy Policy</a></li>
                 <li><a href="/terms" class="hover:text-white transition-colors">Terms of Service</a></li>
-                <li><a href="/ads.txt" class="text-[11px] text-slate-400 hover:text-white font-mono block pt-1">ads.txt</a></li>
-            </ul>
+</ul>
         </div>
     </div>
     <div class="max-w-6xl mx-auto mt-8 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
@@ -3575,8 +3604,119 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 <script>
+const SCRIPT_DIRECT_LINK = "https://uplcm.com/4/12150650";
+const SCRIPT_PASS_KEY = "eggstock_script_pass_expires";
+const SCRIPT_CLICK_KEY = "eggstock_script_click_id";
+const REAL_LIMBO_SCRIPT = 'loadstring(game:HttpGet("https://limbohub.my.id/loader.lua"))()';
+let scriptClickId = localStorage.getItem(SCRIPT_CLICK_KEY) || "";
+let scriptTimer = null;
+let scriptS2SPoller = null;
+let scriptSecRemaining = 15;
+let isScriptUnlocked = false;
+
+function updateSponsorHref(el) {
+    if (!scriptClickId) {
+        scriptClickId = "sc_" + Math.random().toString(36).substring(2, 8) + "_" + Date.now().toString(36);
+        localStorage.setItem(SCRIPT_CLICK_KEY, scriptClickId);
+    }
+    if (el) el.href = SCRIPT_DIRECT_LINK + "?ymid=" + encodeURIComponent(scriptClickId);
+}
+
+function checkScriptPassStatus() {
+    var expires = parseInt(localStorage.getItem(SCRIPT_PASS_KEY) || "0", 10);
+    if (expires > Date.now()) {
+        unlockScriptUI();
+    } else if (scriptClickId) {
+        startScriptCountdownFlow();
+    }
+}
+
+function startScriptSponsorTask(el) {
+    scriptClickId = "sc_" + Math.random().toString(36).substring(2, 8) + "_" + Date.now().toString(36);
+    localStorage.setItem(SCRIPT_CLICK_KEY, scriptClickId);
+    updateSponsorHref(el);
+    startScriptCountdownFlow();
+}
+
+function startScriptCountdownFlow() {
+    var gate = document.getElementById("script-unlock-gate");
+    var vbox = document.getElementById("script-verifying-box");
+    if (gate) gate.classList.add("hidden");
+    if (vbox) vbox.classList.remove("hidden");
+
+    scriptSecRemaining = 15;
+    updateScriptCountdownUI();
+    if (scriptTimer) clearInterval(scriptTimer);
+    scriptTimer = setInterval(function() {
+        scriptSecRemaining--;
+        updateScriptCountdownUI();
+        if (scriptSecRemaining <= 0) {
+            clearInterval(scriptTimer);
+            completeScriptUnlock();
+        }
+    }, 1000);
+
+    if (scriptS2SPoller) clearInterval(scriptS2SPoller);
+    scriptS2SPoller = setInterval(function() {
+        if (!scriptClickId || isScriptUnlocked) return;
+        fetch("/api/task-status?click_id=" + encodeURIComponent(scriptClickId))
+            .then(function(r) { return r.ok ? r.json() : null; })
+            .then(function(d) { if (d && d.verified) completeScriptUnlock(); })
+            .catch(function() {});
+    }, 3000);
+}
+
+function updateScriptCountdownUI() {
+    var sec = document.getElementById("script-sec");
+    var txt = document.getElementById("script-countdown-text");
+    var bar = document.getElementById("script-progress-bar");
+    if (sec) sec.textContent = Math.max(0, scriptSecRemaining);
+    if (txt) txt.textContent = scriptSecRemaining > 0 ? ("Verifying Sponsor Offer (" + scriptSecRemaining + "s)...") : "Unlocking Script...";
+    if (bar) bar.style.width = Math.min(100, Math.round(((15 - scriptSecRemaining) / 15) * 100)) + "%";
+}
+
+function fastUnlockScriptPass() {
+    if (scriptSecRemaining <= 7) {
+        completeScriptUnlock();
+    } else {
+        var txt = document.getElementById("script-countdown-text");
+        if (txt) txt.textContent = "Please view sponsor tab (" + scriptSecRemaining + "s remaining)...";
+    }
+}
+
+function completeScriptUnlock() {
+    if (scriptTimer) clearInterval(scriptTimer);
+    if (scriptS2SPoller) clearInterval(scriptS2SPoller);
+    localStorage.setItem(SCRIPT_PASS_KEY, String(Date.now() + 24 * 60 * 60 * 1000));
+    localStorage.removeItem(SCRIPT_CLICK_KEY);
+    unlockScriptUI();
+}
+
+function unlockScriptUI() {
+    isScriptUnlocked = true;
+    var codeBox = document.getElementById("script-code-box");
+    var pill = document.getElementById("script-lock-pill");
+    var gate = document.getElementById("script-unlock-gate");
+    var vbox = document.getElementById("script-verifying-box");
+    var copyBtn = document.getElementById("btn-copy-script");
+
+    if (codeBox) {
+        codeBox.textContent = REAL_LIMBO_SCRIPT;
+        codeBox.classList.remove("blur-[4px]", "select-none");
+        codeBox.classList.add("select-all");
+    }
+    if (pill) {
+        pill.textContent = "✅ 24H UNLOCKED";
+        pill.className = "text-[#00ff66] font-bold";
+    }
+    if (gate) gate.classList.add("hidden");
+    if (vbox) vbox.classList.add("hidden");
+    if (copyBtn) copyBtn.classList.remove("hidden");
+}
+
 function copyLimboScript() {
-    var scriptText = 'loadstring(game:HttpGet("https://limbohub.my.id/loader.lua"))()';
+    if (!isScriptUnlocked) return;
+    var scriptText = REAL_LIMBO_SCRIPT;
     if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(scriptText).then(function() {
             onScriptCopySuccess();
@@ -3613,9 +3753,7 @@ function onScriptCopySuccess() {
         btn.classList.add("bg-[#00ff66]", "hover:bg-emerald-400");
         btnText.innerHTML = "✅ COPIED! PASTE IN EXECUTOR";
         setTimeout(function() {
-            btn.classList.remove("bg-[#00ff66]", "hover:bg-emerald-400");
-            btn.classList.add("bg-[#fbff00]", "hover:bg-yellow-300");
-            btnText.innerHTML = "📋 COPY SCRIPT (KEYLESS)";
+            btnText.innerHTML = "📋 COPY UNLOCKED SCRIPT (KEYLESS)";
         }, 3500);
     }
     var toast = document.getElementById("toast");
@@ -3637,6 +3775,9 @@ function onScriptCopySuccess() {
         });
     }
 }
+
+document.addEventListener("DOMContentLoaded", checkScriptPassStatus);
+if (document.readyState !== "loading") checkScriptPassStatus();
 </script>
 
 <script src="/discord_modal.js?v=20261109"></script>

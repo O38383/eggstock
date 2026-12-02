@@ -231,12 +231,12 @@
           Instant access to <strong>Divine Surge Odds</strong>, <strong>Markov Island Biome Radar</strong> &amp; <strong>Drop Alarms</strong> for 24 hours.
         </p>
 
-        <!-- Big Bright Yellow CTA Button (RIGHT AT THE TOP) -->
+        <!-- Big Bright Yellow CTA Button (RIGHT AT THE TOP - Native Unblocked <a>) -->
         <div class="space-y-1 pt-0.5">
-          <button id="start-task-btn" onclick="startMonetagUnlockTask()" class="w-full bg-[#fbff00] hover:bg-white text-black font-display font-black text-xs sm:text-sm uppercase py-3 px-3 neo-btn flex items-center justify-center gap-2 cursor-pointer shadow-[3px_3px_0px_#000] border-2 border-black">
+          <a id="start-task-btn" href="https://uplcm.com/4/12150650" target="_blank" rel="noopener noreferrer" onclick="startMonetagUnlockTask(this)" class="w-full bg-[#fbff00] hover:bg-white text-black font-display font-black text-xs sm:text-sm uppercase py-3 px-3 neo-btn flex items-center justify-center gap-2 no-underline cursor-pointer shadow-[3px_3px_0px_#000] border-2 border-black">
             <span class="material-symbols-outlined text-[18px]">bolt</span>
-            <span>Complete 1 Sponsor Task To Unlock</span>
-          </button>
+            <span>Complete 1 Sponsor Task To Unlock ↗</span>
+          </a>
           <div class="text-[9px] sm:text-[10px] font-mono text-slate-400">
             Direct Link Sponsor Offer • 100% Ad-Free for 24 Hours
           </div>
@@ -267,10 +267,10 @@
             Please view or interact with the opened sponsor offer in the other tab. Your radar unlocks automatically when the timer finishes!
           </p>
           <div class="flex items-center gap-2 pt-0.5">
-            <button id="reopen-task-btn" onclick="reopenMonetagOffer()" class="flex-1 bg-[#181d2c] hover:bg-[#23293d] text-slate-300 font-display font-bold text-[10px] uppercase py-2 neo-btn border border-black flex items-center justify-center gap-1">
+            <a id="reopen-task-btn" href="https://uplcm.com/4/12150650" target="_blank" rel="noopener noreferrer" onclick="reopenMonetagOffer(this)" class="flex-1 bg-[#181d2c] hover:bg-[#23293d] text-slate-300 font-display font-bold text-[10px] uppercase py-2 neo-btn border border-black flex items-center justify-center gap-1 no-underline">
               <span class="material-symbols-outlined text-[13px]">open_in_new</span> Re-open Offer
-            </button>
-            <button id="manual-check-btn" onclick="checkOrFastUnlock()" class="flex-1 bg-[#fbff00] hover:bg-white text-black font-display font-black text-[10px] uppercase py-2 neo-btn border border-black shadow-[2px_2px_0px_#000] flex items-center justify-center gap-1">
+            </a>
+            <button id="manual-check-btn" onclick="checkOrFastUnlock()" class="flex-1 bg-[#fbff00] hover:bg-white text-black font-display font-black text-[10px] uppercase py-2 neo-btn border border-black shadow-[2px_2px_0px_#000] flex items-center justify-center gap-1 cursor-pointer">
               <span class="material-symbols-outlined text-[13px]">bolt</span> Unlock Pass ⚡
             </button>
           </div>
@@ -584,25 +584,28 @@
   }
 
   // 2. Start Monetag Direct Link & Verification Countdown Flow
-  function startMonetagUnlockTask() {
+  function startMonetagUnlockTask(anchorEl) {
     currentClickId = "es_" + Math.random().toString(36).substring(2, 8) + "_" + Date.now().toString(36);
     localStorage.setItem("eggstock_current_click_id", currentClickId);
 
     const targetUrl = `${MONETAG_BASE_DIRECT_LINK}?ymid=${encodeURIComponent(currentClickId)}`;
-
-    // Open offer in new tab
-    const win = window.open(targetUrl, "_blank", "noopener,noreferrer");
-    if (!win) {
-      window.location.href = targetUrl;
+    if (anchorEl) {
+      anchorEl.href = targetUrl;
+    } else {
+      window.open(targetUrl, "_blank", "noopener,noreferrer");
     }
 
     startCountdownFlow();
   }
 
-  function reopenMonetagOffer() {
+  function reopenMonetagOffer(anchorEl) {
     const clickId = currentClickId || ("es_" + Date.now().toString(36));
     const targetUrl = `${MONETAG_BASE_DIRECT_LINK}?ymid=${encodeURIComponent(clickId)}`;
-    window.open(targetUrl, "_blank", "noopener,noreferrer");
+    if (anchorEl) {
+      anchorEl.href = targetUrl;
+    } else {
+      window.open(targetUrl, "_blank", "noopener,noreferrer");
+    }
   }
 
   function startCountdownFlow() {

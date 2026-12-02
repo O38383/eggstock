@@ -334,16 +334,13 @@
 }
 </script>
 
-<!-- Google Verification, Monetag & AdSense -->
+<!-- Google Verification & Monetag -->
 <meta name="google-site-verification" content="google2dcf6b5ce2c3be8e"/>
 <meta name="monetag" content="854b35e3fcba804363de728b93c3565c"/>
 <!-- Monetag Onclick Popunder (Zone: 12084958) -->
 <script>(function(s){s.dataset.zone='12084958',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 <!-- Monetag Push Notifications (Zone: 12093388) -->
 <script src="https://5gvci.com/act/files/tag.min.js?z=12093388" data-cfasync="false" async></script>
-<meta name="google-adsense-account" content="ca-pub-3496166469031307"/>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3496166469031307" crossorigin="anonymous"></script>
-
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet"/>
@@ -649,6 +646,74 @@
                     <span class="material-symbols-outlined text-[18px]">terminal</span>
                     <span>Auto Script ⚡</span>
                 </a>
+            </div>
+
+            <!-- VIP PRIVATE SERVER & WEBHOOK RELAY UNLOCK GATE -->
+            <div class="mt-3 bg-[#101522] border-2 border-[#fbff00] p-4 shadow-[5px_5px_0px_#000] space-y-3 neo-card">
+                <div class="flex items-center justify-between border-b border-black/50 pb-2">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[#fbff00] text-[20px]">shield_lock</span>
+                        <span class="font-display font-black text-xs sm:text-sm uppercase text-white tracking-wide">VIP Private Server &amp; Webhook Hub</span>
+                    </div>
+                    <span id="vip-lock-pill" class="text-[10px] font-mono font-black text-[#fbff00] bg-yellow-950/80 px-2 py-0.5 border border-yellow-700">🔒 SPONSOR LOCKED</span>
+                </div>
+
+                <!-- Masked VIP Info Box (Blurred until unlocked) -->
+                <div id="vip-locked-preview" class="bg-[#07090e] border-2 border-black p-3 space-y-1.5 text-xs font-mono">
+                    <div class="flex justify-between items-center">
+                        <span class="text-slate-400">Solo VIP Discord Hub:</span>
+                        <span class="text-[#00ff66] blur-[4px] select-none font-bold">discord.gg/••••••••••• (#vip-servers)</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-slate-400">Private Webhook Relay:</span>
+                        <span class="text-[#00f0ff] blur-[4px] select-none font-bold">Unlocked • 0-Second Secret &amp; Divine Pings</span>
+                    </div>
+                </div>
+
+                <!-- Step 1 Unlock Button (Native <a> so popup blockers never block it) -->
+                <div id="vip-unlock-gate" class="space-y-1.5">
+                    <a id="btn-unlock-vip" href="https://uplcm.com/4/12150650" target="_blank" rel="noopener noreferrer" onclick="startVipSponsorTask(this)" class="w-full bg-[#fbff00] hover:bg-white text-black font-display font-black text-xs sm:text-sm uppercase py-3 px-4 neo-btn flex items-center justify-center gap-2 no-underline cursor-pointer shadow-[3px_3px_0px_#000] border-2 border-black transition-all">
+                        <span class="material-symbols-outlined text-[18px]">bolt</span>
+                        <span>🛡️ UNLOCK FREE VIP SERVERS &amp; RELAY (24H PASS) ↗</span>
+                    </a>
+                    <div class="text-[10px] font-mono text-slate-400 text-center">
+                        100% Free 1-Step Sponsor Unlock • Unlocks #vip-servers Discord + Custom Webhook Relay
+                    </div>
+                </div>
+
+                <!-- Verifying Timer Box -->
+                <div id="vip-verifying-box" class="hidden bg-[#07090e] border-2 border-[#fbff00] p-3 text-center space-y-2 shadow-[3px_3px_0px_#000]">
+                    <div class="flex items-center justify-center gap-2 text-xs font-mono text-[#fbff00] font-black">
+                        <span class="material-symbols-outlined text-[16px] animate-spin">sync</span>
+                        <span id="vip-countdown-text">Verifying Sponsor Offer (15s)...</span>
+                    </div>
+                    <div class="w-full bg-slate-800 h-2 border border-black overflow-hidden">
+                        <div id="vip-progress-bar" class="bg-gradient-to-r from-[#fbff00] via-[#00f0ff] to-[#00ff66] h-full w-0 transition-all duration-1000"></div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <a id="btn-reopen-vip-offer" href="https://uplcm.com/4/12150650" target="_blank" rel="noopener noreferrer" onclick="updateVipSponsorHref(this)" class="flex-1 bg-[#181d2c] hover:bg-[#23293d] text-slate-300 font-display font-bold text-[10px] uppercase py-2 neo-btn border border-black flex items-center justify-center gap-1 no-underline">
+                            Re-open Offer ↗
+                        </a>
+                        <button onclick="fastUnlockVipPass()" class="flex-1 bg-[#fbff00] hover:bg-white text-black font-display font-black text-[10px] uppercase py-2 neo-btn border border-black cursor-pointer">
+                            Unlock VIP (<span id="vip-sec">15</span>s) ⚡
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Unlocked VIP Links Panel -->
+                <div id="vip-unlocked-panel" class="hidden space-y-2.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <a href="https://discord.gg/Jmvam6Ktgm" target="_blank" rel="noopener noreferrer" class="bg-[#5865F2] hover:bg-[#4752C4] text-white font-display font-black text-xs uppercase py-3 px-3 neo-btn flex items-center justify-center gap-1.5 no-underline border border-black shadow-[2px_2px_0px_#000]">
+                            <span>👑 Join #vip-servers Discord ↗</span>
+                        </a>
+                        <button onclick="openWebhookModal()" class="bg-[#00ff66] hover:bg-emerald-400 text-black font-display font-black text-xs uppercase py-3 px-3 neo-btn flex items-center justify-center gap-1.5 border border-black shadow-[2px_2px_0px_#000] cursor-pointer">
+                            <span>⚡ Open Webhook Relay</span>
+                        </button>
+                    </div>
+                    <a href="/api/auth/discord/login" class="block w-full text-center bg-[#181d2c] hover:bg-[#23293d] text-[#00f0ff] font-mono font-bold text-[11px] py-2 border border-black no-underline">
+                        🔗 1-Click Auto-Join &amp; Claim Verified @Member Role &rarr;
+                    </a>
+                </div>
             </div>
         </div>
 
@@ -1565,8 +1630,7 @@
                 <li><a href="/contact" class="text-white hover:text-[#00f0ff] font-bold transition-colors">Contact Us</a></li>
                 <li><a href="/privacy" class="hover:text-white transition-colors">Privacy Policy</a></li>
                 <li><a href="/terms" class="hover:text-white transition-colors">Terms of Service</a></li>
-                <li><a href="/ads.txt" class="text-[11px] text-slate-400 hover:text-white font-mono block pt-1">ads.txt</a></li>
-            </ul>
+</ul>
         </div>
     </div>
     <div class="max-w-6xl mx-auto mt-8 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
@@ -3803,6 +3867,115 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
 </div>
 
+<script>
+const VIP_DIRECT_LINK = "https://uplcm.com/4/12150650";
+const VIP_PASS_KEY = "eggstock_vip_pass_expires";
+const VIP_CLICK_KEY = "eggstock_vip_click_id";
+let vipClickId = localStorage.getItem(VIP_CLICK_KEY) || "";
+let vipTimer = null;
+let vipS2SPoller = null;
+let vipSecRemaining = 15;
+let isVipUnlocked = false;
+
+function updateVipSponsorHref(el) {
+    if (!vipClickId) {
+        vipClickId = "vp_" + Math.random().toString(36).substring(2, 8) + "_" + Date.now().toString(36);
+        localStorage.setItem(VIP_CLICK_KEY, vipClickId);
+    }
+    if (el) el.href = VIP_DIRECT_LINK + "?ymid=" + encodeURIComponent(vipClickId);
+}
+
+function checkVipPassStatus() {
+    var expires = parseInt(localStorage.getItem(VIP_PASS_KEY) || "0", 10);
+    if (expires > Date.now()) {
+        unlockVipUI();
+    } else if (vipClickId) {
+        startVipCountdownFlow();
+    }
+}
+
+function startVipSponsorTask(el) {
+    vipClickId = "vp_" + Math.random().toString(36).substring(2, 8) + "_" + Date.now().toString(36);
+    localStorage.setItem(VIP_CLICK_KEY, vipClickId);
+    updateVipSponsorHref(el);
+    startVipCountdownFlow();
+}
+
+function startVipCountdownFlow() {
+    var gate = document.getElementById("vip-unlock-gate");
+    var vbox = document.getElementById("vip-verifying-box");
+    if (gate) gate.classList.add("hidden");
+    if (vbox) vbox.classList.remove("hidden");
+
+    vipSecRemaining = 15;
+    updateVipCountdownUI();
+    if (vipTimer) clearInterval(vipTimer);
+    vipTimer = setInterval(function() {
+        vipSecRemaining--;
+        updateVipCountdownUI();
+        if (vipSecRemaining <= 0) {
+            clearInterval(vipTimer);
+            completeVipUnlock();
+        }
+    }, 1000);
+
+    if (vipS2SPoller) clearInterval(vipS2SPoller);
+    vipS2SPoller = setInterval(function() {
+        if (!vipClickId || isVipUnlocked) return;
+        fetch("/api/task-status?click_id=" + encodeURIComponent(vipClickId))
+            .then(function(r) { return r.ok ? r.json() : null; })
+            .then(function(d) { if (d && d.verified) completeVipUnlock(); })
+            .catch(function() {});
+    }, 3000);
+}
+
+function updateVipCountdownUI() {
+    var sec = document.getElementById("vip-sec");
+    var txt = document.getElementById("vip-countdown-text");
+    var bar = document.getElementById("vip-progress-bar");
+    if (sec) sec.textContent = Math.max(0, vipSecRemaining);
+    if (txt) txt.textContent = vipSecRemaining > 0 ? ("Verifying Sponsor Offer (" + vipSecRemaining + "s)...") : "Unlocking VIP Hub...";
+    if (bar) bar.style.width = Math.min(100, Math.round(((15 - vipSecRemaining) / 15) * 100)) + "%";
+}
+
+function fastUnlockVipPass() {
+    if (vipSecRemaining <= 7) {
+        completeVipUnlock();
+    } else {
+        var txt = document.getElementById("vip-countdown-text");
+        if (txt) txt.textContent = "Please view sponsor tab (" + vipSecRemaining + "s remaining)...";
+    }
+}
+
+function completeVipUnlock() {
+    if (vipTimer) clearInterval(vipTimer);
+    if (vipS2SPoller) clearInterval(vipS2SPoller);
+    localStorage.setItem(VIP_PASS_KEY, String(Date.now() + 24 * 60 * 60 * 1000));
+    localStorage.removeItem(VIP_CLICK_KEY);
+    unlockVipUI();
+}
+
+function unlockVipUI() {
+    isVipUnlocked = true;
+    var pill = document.getElementById("vip-lock-pill");
+    var preview = document.getElementById("vip-locked-preview");
+    var gate = document.getElementById("vip-unlock-gate");
+    var vbox = document.getElementById("vip-verifying-box");
+    var panel = document.getElementById("vip-unlocked-panel");
+
+    if (pill) {
+        pill.textContent = "✅ 24H VIP ACTIVE";
+        pill.className = "text-[10px] font-mono font-black text-[#00ff66] bg-emerald-950/80 px-2 py-0.5 border border-emerald-700";
+    }
+    if (preview) preview.classList.add("hidden");
+    if (gate) gate.classList.add("hidden");
+    if (vbox) vbox.classList.add("hidden");
+    if (panel) panel.classList.remove("hidden");
+}
+
+document.addEventListener("DOMContentLoaded", checkVipPassStatus);
+if (document.readyState !== "loading") checkVipPassStatus();
+</script>
 <script src="/discord_modal.js?v=20261109"></script>
 </body>
 </html>
