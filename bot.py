@@ -2554,7 +2554,10 @@ async def handle_event(request):
 
 
 async def handle_script_gateway(request):
-    return _render_page_with_token(WEBSITE_DIR / "script" / "index.html")
+    script_file = WEBSITE_DIR / "script.html"
+    if not script_file.exists():
+        script_file = WEBSITE_DIR / "script" / "index.html"
+    return _render_page_with_token(script_file)
 
 
 async def handle_blog_index(request):
