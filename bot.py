@@ -80,8 +80,8 @@ ALLOWED_ORIGINS = {
 RATE_LIMIT_WINDOW = int(os.environ.get("RATE_LIMIT_WINDOW", "60"))      # seconds
 RATE_LIMIT_MAX = int(os.environ.get("RATE_LIMIT_MAX", "300"))           # requests per window
 RATE_LIMIT_API_MAX = int(os.environ.get("RATE_LIMIT_API_MAX", "120"))   # /api/*
-# Max request body size (prevent abuse on POST if any future routes)
-MAX_REQUEST_SIZE = 1024  # 1 KB — we only serve GET requests
+# Max request body size (prevent abuse on POST routes such as /api/chat)
+MAX_REQUEST_SIZE = 8192  # 8 KB
 
 # ---------- In-memory state ----------
 state = {
@@ -597,6 +597,7 @@ def record_drop(parsed: dict):
         f"Recorded drop: {parsed} | session_drops={state['session_drops']} | "
         f"overall_estimate={get_wave_estimate()}"
     )
+    _schedule_chat_spawn_alert(parsed)
 
 
 # ---------- Roblox live player count ----------
@@ -2672,6 +2673,431 @@ async def handle_discord_modal_js(request):
     return web.Response(status=404, text="Script not found")
 
 
+# ---------- Community Live Chat (100% Ad-Free, WebSocket + HTTP Fallback) ----------
+from urllib.parse import urlparse as _urlparse
+
+_CHAT_ROOMS = set(oauth_db.CHAT_ROOMS)
+_chat_ws_clients: dict[web.WebSocketResponse, dict] = {}
+_chat_rate_history: dict[str, deque] = {}
+
+_CHAT_LINK_RE = re.compile(
+    r"(https?://|www\.|discord\.gg/|discordapp\.com/invite/|bit\.ly/|t\.co/|tinyurl\.com/)",
+    re.IGNORECASE,
+)
+_CHAT_PROFANITY_RE = re.compile(
+    r"\b(f+u+c+k+\w*|sh+i+t+\w*|b+i+t+c+h+\w*|a+s+s+h+o+l+e+\w*|n+i+g+g+\w*|f+a+g+g*\w*|r+e+t+a+r+d+\w*)\b",
+    re.IGNORECASE,
+)
+
+
+def _get_authenticated_user(request) -> dict | None:
+    """Resolve authenticated Discord user from es_session cookie, syncing in-memory & DB caches."""
+    cookie = request.cookies.get("es_session")
+    if not cookie:
+        return None
+    user_info = _active_user_sessions.get(cookie)
+    if not user_info:
+        user_info = oauth_db.get_session(cookie)
+        if user_info:
+            _active_user_sessions[cookie] = user_info
+    return user_info
+
+
+def _is_allowed_chat_origin(origin: str) -> bool:
+    """Strictly allow eggstock origins and local loopback dev origins (no wildcard matching)."""
+    if not origin:
+        return False
+    clean = origin.strip().rstrip("/")
+    if clean in ALLOWED_ORIGINS:
+        return True
+    try:
+        parsed = _urlparse(clean)
+        if parsed.scheme in ("http", "https") and parsed.hostname in ("localhost", "127.0.0.1"):
+            return True
+    except Exception:
+        pass
+    return False
+
+
+def _sanitize_guest_name(raw_name: str, ip_hash: str) -> str:
+    """Clean a guest nickname cleanly while preventing Discord/System spoofing."""
+    cleaned = re.sub(r"[\x00-\x1f\x7f]", "", str(raw_name or "")).strip()
+    cleaned = re.sub(r"\s+", " ", cleaned)
+    cleaned = re.sub(r"[^\w\s.\-]", "", cleaned).strip()
+    if len(cleaned) < 2:
+        suffix = (ip_hash or "0000")[:4].upper()
+        return f"EggHunter_{suffix}"
+    return cleaned[:20]
+
+
+def _sanitize_chat_text(raw_text: str) -> tuple[str | None, str | None]:
+    """Validate and sanitize chat text; returns (cleaned_text, error_reason)."""
+    text = str(raw_text or "").replace("\r\n", "\n").replace("\r", "\n")
+    text = re.sub(r"[\x00-\x09\x0b-\x1f\x7f]", "", text)
+    lines = [re.sub(r"[ \t]+", " ", ln).strip() for ln in text.split("\n")]
+    lines = [ln for ln in lines if ln][:3]
+    cleaned = "\n".join(lines).strip()
+    if not cleaned:
+        return None, "Message cannot be empty."
+    if len(cleaned) > 300:
+        cleaned = cleaned[:300].rstrip()
+    if _CHAT_LINK_RE.search(cleaned):
+        return None, "External links are blocked in chat to protect players from scam links."
+    cleaned = _CHAT_PROFANITY_RE.sub(lambda m: m.group(0)[0] + "***", cleaned)
+    return cleaned, None
+
+
+def _check_chat_rate_limit(key: str) -> tuple[bool, float]:
+    """Enforce per-user/IP anti-spam limit: >=1.2s cooldown and <=5 msgs per 10s."""
+    now = _time.time()
+    hist = _chat_rate_history.get(key)
+    if hist is None:
+        hist = deque(maxlen=12)
+        _chat_rate_history[key] = hist
+        if len(_chat_rate_history) > 5000:
+            stale = [k for k, v in _chat_rate_history.items() if not v or (now - v[-1]) > 60]
+            for k in stale[:1000]:
+                _chat_rate_history.pop(k, None)
+    while hist and (now - hist[0]) > 10.0:
+        hist.popleft()
+    if hist and (now - hist[-1]) < 1.2:
+        return False, round(1.2 - (now - hist[-1]), 1)
+    if len(hist) >= 5:
+        wait_s = max(1.0, 10.0 - (now - hist[0]))
+        return False, round(wait_s, 1)
+    hist.append(now)
+    return True, 0.0
+
+
+def _get_chat_presence() -> dict:
+    """Compute unique active WebSocket users and per-room counts."""
+    unique_keys = set()
+    rooms = {r: 0 for r in oauth_db.CHAT_ROOMS}
+    for info in list(_chat_ws_clients.values()):
+        unique_keys.add(info.get("identity_key") or info.get("client_id"))
+        r = info.get("room", "general")
+        if r in rooms:
+            rooms[r] += 1
+    return {"online": len(unique_keys), "rooms": rooms}
+
+
+async def _broadcast_chat_payload(payload: dict, room: str | None = None):
+    """Broadcast a JSON event to connected WebSocket clients cleanly."""
+    if not _chat_ws_clients:
+        return
+    dead = []
+    text_data = json.dumps(payload)
+    for ws, info in list(_chat_ws_clients.items()):
+        if room is not None and info.get("room") != room:
+            continue
+        try:
+            if ws.closed:
+                dead.append(ws)
+                continue
+            await ws.send_str(text_data)
+        except Exception:
+            dead.append(ws)
+    for ws in dead:
+        _chat_ws_clients.pop(ws, None)
+
+
+def _schedule_chat_spawn_alert(parsed: dict):
+    """Broadcast real-time rare egg spawn alert into #spawns chat if event loop is running."""
+    try:
+        loop = asyncio.get_running_loop()
+    except RuntimeError:
+        return
+
+    async def _dispatch():
+        egg = parsed.get("egg") or "Rare Egg"
+        rarity = (parsed.get("rarity") or "secret").upper()
+        loc = parsed.get("location") or "Active World"
+        text = f"🚨 {rarity} EGG SPAWNED: {egg} in {loc}! Hurry to server!"
+        saved = oauth_db.save_chat_message(
+            room="spawns",
+            author_name="EggStock Radar",
+            message=text,
+            author_type="system",
+            author_id="system",
+            avatar_url="/favicon-96x96.png",
+        )
+        if saved:
+            await _broadcast_chat_payload({"type": "message", "room": "spawns", "message": saved}, room="spawns")
+        await _broadcast_chat_payload(
+            {
+                "type": "spawn_alert",
+                "drop": {
+                    "egg": egg,
+                    "rarity": (parsed.get("rarity") or "secret").lower(),
+                    "location": loc,
+                    "time": datetime.now(timezone.utc).isoformat(),
+                },
+            },
+            room=None,
+        )
+
+    loop.create_task(_dispatch())
+
+
+async def _create_and_broadcast_message(
+    room: str,
+    raw_text: str,
+    raw_guest_name: str,
+    reply_to_id_raw,
+    user_info: dict | None,
+    ip_hash: str,
+) -> tuple[dict | None, str | None, int]:
+    """Validate, rate-limit, persist, and broadcast a chat message."""
+    clean_room = room if room in _CHAT_ROOMS else "general"
+    rate_key = f"u:{user_info['user_id']}" if user_info else f"ip:{ip_hash}"
+    allowed, wait_sec = _check_chat_rate_limit(rate_key)
+    if not allowed:
+        return None, f"Slow down! Wait {wait_sec}s before sending another message.", 429
+
+    clean_text, err = _sanitize_chat_text(raw_text)
+    if err:
+        return None, err, 400
+
+    if user_info:
+        author_type = "discord"
+        author_name = str(user_info.get("username") or "Member")[:24]
+        author_id = str(user_info.get("user_id") or "")
+        avatar_url = str(user_info.get("avatar_url") or "")
+    else:
+        author_type = "guest"
+        author_name = _sanitize_guest_name(raw_guest_name, ip_hash)
+        author_id = f"guest_{ip_hash[:8]}"
+        avatar_url = ""
+
+    reply_to_id = None
+    reply_preview = ""
+    if reply_to_id_raw is not None:
+        try:
+            rid = int(reply_to_id_raw)
+            if rid > 0:
+                target = oauth_db.get_chat_message_by_id(rid, clean_room)
+                if target:
+                    reply_to_id = target["id"]
+                    snippet = target["message"].replace("\n", " ")[:68]
+                    reply_preview = f"{target['author_name']}: {snippet}"
+        except (TypeError, ValueError):
+            pass
+
+    saved = oauth_db.save_chat_message(
+        room=clean_room,
+        author_name=author_name,
+        message=clean_text,
+        author_type=author_type,
+        author_id=author_id,
+        avatar_url=avatar_url,
+        reply_to_id=reply_to_id,
+        reply_preview=reply_preview,
+        ip_hash=ip_hash,
+    )
+    if not saved:
+        return None, "Failed to save message. Please try again.", 500
+
+    await _broadcast_chat_payload({"type": "message", "room": clean_room, "message": saved}, room=clean_room)
+    return saved, None, 201
+
+
+async def handle_chat_page(request):
+    """Serve the 100% ad-free Community Chat page."""
+    chat_file = WEBSITE_DIR / "chat.html"
+    if chat_file.exists():
+        return _render_page_with_token(chat_file)
+    return web.Response(status=404, text="Chat page not found\n", content_type="text/plain")
+
+
+async def handle_chat_js(request):
+    """Serve the chat client script cleanly."""
+    f = WEBSITE_DIR / "chat.js"
+    if f.exists():
+        return web.FileResponse(f, headers={"Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "public, max-age=60, stale-while-revalidate=300"})
+    return web.Response(status=404, text="Chat script not found\n", content_type="text/plain")
+
+
+async def handle_chat_get(request):
+    """HTTP fallback & initial state endpoint for chat history and online count."""
+    room = request.query.get("room", "general")
+    if room not in _CHAT_ROOMS:
+        room = "general"
+    try:
+        after_id = int(request.query.get("after_id", "0") or 0)
+    except ValueError:
+        after_id = 0
+    messages = oauth_db.get_recent_chat_messages(room=room, limit=80, after_id=after_id)
+    presence = _get_chat_presence()
+    user_info = _get_authenticated_user(request)
+    return web.json_response(
+        {
+            "ok": True,
+            "room": room,
+            "messages": messages,
+            "online": presence["online"],
+            "rooms_online": presence["rooms"],
+            "user": {"authenticated": bool(user_info), "profile": user_info},
+        },
+        headers={"Cache-Control": "no-cache, no-store, must-revalidate, max-age=0"},
+    )
+
+
+async def handle_chat_post(request):
+    """HTTP fallback endpoint for posting chat messages."""
+    origin = request.headers.get("Origin", "")
+    token_hdr = request.headers.get("X-EggStock-Token", "")
+    if origin and not _is_allowed_chat_origin(origin):
+        return web.json_response({"ok": False, "error": "Forbidden origin."}, status=403)
+    if not origin and token_hdr != API_TOKEN:
+        return web.json_response({"ok": False, "error": "Missing Origin or API token."}, status=403)
+
+    try:
+        body = await request.json()
+        if not isinstance(body, dict):
+            return web.json_response({"ok": False, "error": "Invalid JSON body."}, status=400)
+    except Exception:
+        return web.json_response({"ok": False, "error": "Invalid JSON payload."}, status=400)
+
+    ip = _get_client_ip(request)
+    ip_hash = _hashlib.sha256(ip.encode()).hexdigest()[:16]
+    user_info = _get_authenticated_user(request)
+    saved, err, status_code = await _create_and_broadcast_message(
+        room=str(body.get("room") or "general"),
+        raw_text=str(body.get("text") or ""),
+        raw_guest_name=str(body.get("guest_name") or ""),
+        reply_to_id_raw=body.get("reply_to_id"),
+        user_info=user_info,
+        ip_hash=ip_hash,
+    )
+    if err:
+        return web.json_response({"ok": False, "error": err}, status=status_code)
+    presence = _get_chat_presence()
+    return web.json_response({"ok": True, "message": saved, "online": presence["online"]}, status=201)
+
+
+async def handle_chat_ws(request):
+    """Real-time WebSocket endpoint with strict Origin validation against CSWSH."""
+    origin = request.headers.get("Origin", "")
+    if not _is_allowed_chat_origin(origin):
+        log.warning(f"[ws/chat] Rejected WebSocket handshake with invalid Origin: {origin!r}")
+        return web.Response(status=403, text="Forbidden: Invalid WebSocket Origin.\n", content_type="text/plain")
+
+    room = request.query.get("room", "general")
+    if room not in _CHAT_ROOMS:
+        room = "general"
+
+    ip = _get_client_ip(request)
+    ip_hash = _hashlib.sha256(ip.encode()).hexdigest()[:16]
+    user_info = _get_authenticated_user(request)
+    identity_key = f"u:{user_info['user_id']}" if user_info else f"g:{ip_hash}"
+
+    ws = web.WebSocketResponse(heartbeat=25.0, max_msg_size=8192)
+    await ws.prepare(request)
+
+    client_id = _secrets.token_hex(8)
+    _chat_ws_clients[ws] = {
+        "client_id": client_id,
+        "room": room,
+        "identity_key": identity_key,
+        "ip_hash": ip_hash,
+        "name": (user_info.get("username") if user_info else f"EggHunter_{ip_hash[:4].upper()}"),
+        "typing_ts": 0.0,
+    }
+
+    try:
+        presence = _get_chat_presence()
+        init_payload = {
+            "type": "init",
+            "room": room,
+            "messages": oauth_db.get_recent_chat_messages(room=room, limit=80),
+            "online": presence["online"],
+            "rooms_online": presence["rooms"],
+            "user": {"authenticated": bool(user_info), "profile": user_info},
+        }
+        await ws.send_str(json.dumps(init_payload))
+        await _broadcast_chat_payload(
+            {"type": "presence", "online": presence["online"], "rooms_online": presence["rooms"]},
+            room=None,
+        )
+
+        async for msg in ws:
+            if msg.type == aiohttp.WSMsgType.TEXT:
+                try:
+                    data = json.loads(msg.data)
+                except Exception:
+                    continue
+                if not isinstance(data, dict):
+                    continue
+                mtype = data.get("type")
+                if mtype == "ping":
+                    await ws.send_str(json.dumps({"type": "pong"}))
+                elif mtype == "join_room":
+                    new_room = str(data.get("room") or "general")
+                    if new_room in _CHAT_ROOMS and ws in _chat_ws_clients:
+                        _chat_ws_clients[ws]["room"] = new_room
+                        presence = _get_chat_presence()
+                        await ws.send_str(
+                            json.dumps(
+                                {
+                                    "type": "room_history",
+                                    "room": new_room,
+                                    "messages": oauth_db.get_recent_chat_messages(room=new_room, limit=80),
+                                    "online": presence["online"],
+                                    "rooms_online": presence["rooms"],
+                                }
+                            )
+                        )
+                        await _broadcast_chat_payload(
+                            {"type": "presence", "online": presence["online"], "rooms_online": presence["rooms"]},
+                            room=None,
+                        )
+                elif mtype == "typing":
+                    if ws in _chat_ws_clients:
+                        now = _time.time()
+                        if now - _chat_ws_clients[ws]["typing_ts"] >= 2.0:
+                            _chat_ws_clients[ws]["typing_ts"] = now
+                            cur_room = _chat_ws_clients[ws]["room"]
+                            display = (
+                                user_info.get("username")
+                                if user_info
+                                else _sanitize_guest_name(data.get("guest_name"), ip_hash)
+                            )
+                            _chat_ws_clients[ws]["name"] = display
+                            await _broadcast_chat_payload(
+                                {
+                                    "type": "typing",
+                                    "room": cur_room,
+                                    "client_id": client_id,
+                                    "name": display,
+                                },
+                                room=cur_room,
+                            )
+                elif mtype == "message":
+                    target_room = str(data.get("room") or (_chat_ws_clients.get(ws, {}).get("room") or "general"))
+                    if target_room in _CHAT_ROOMS and ws in _chat_ws_clients:
+                        _chat_ws_clients[ws]["room"] = target_room
+                    saved, err, _ = await _create_and_broadcast_message(
+                        room=target_room,
+                        raw_text=str(data.get("text") or ""),
+                        raw_guest_name=str(data.get("guest_name") or ""),
+                        reply_to_id_raw=data.get("reply_to_id"),
+                        user_info=user_info,
+                        ip_hash=ip_hash,
+                    )
+                    if err:
+                        await ws.send_str(json.dumps({"type": "error", "message": err}))
+            elif msg.type in (aiohttp.WSMsgType.ERROR, aiohttp.WSMsgType.CLOSE):
+                break
+    finally:
+        _chat_ws_clients.pop(ws, None)
+        presence = _get_chat_presence()
+        await _broadcast_chat_payload(
+            {"type": "presence", "online": presence["online"], "rooms_online": presence["rooms"]},
+            room=None,
+        )
+    return ws
+
+
 # ---------- Discord OAuth2 & Account Linking Handlers ----------
 from urllib.parse import quote as _urlquote
 import hashlib as _hashlib
@@ -2826,14 +3252,7 @@ async def handle_discord_callback(request):
 
 async def handle_auth_me(request):
     """Returns the current logged-in user profile or authenticated: false."""
-    cookie = request.cookies.get("es_session")
-    if not cookie:
-        return web.json_response({"authenticated": False})
-    user_info = _active_user_sessions.get(cookie)
-    if not user_info:
-        user_info = oauth_db.get_session(cookie)
-        if user_info:
-            _active_user_sessions[cookie] = user_info
+    user_info = _get_authenticated_user(request)
     if user_info:
         return web.json_response({
             "authenticated": True,
@@ -2872,6 +3291,12 @@ async def start_web_app():
         web.get("/api/auth/logout", handle_auth_logout),
         web.post("/api/auth/logout", handle_auth_logout),
         web.get("/api/auth/stats", handle_auth_stats),
+        web.get("/chat", handle_chat_page),
+        web.get("/chat/", handle_chat_page),
+        web.get("/chat.js", handle_chat_js),
+        web.get("/ws/chat", handle_chat_ws),
+        web.get("/api/chat", handle_chat_get),
+        web.post("/api/chat", handle_chat_post),
         web.get("/discord_modal.js", handle_discord_modal_js),
         web.get("/logo.png", handle_logo),
         web.get("/favicon.ico", handle_favicon),

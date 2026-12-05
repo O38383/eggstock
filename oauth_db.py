@@ -262,6 +262,24 @@ def init_db():
         conn.execute("""
             CREATE INDEX IF NOT EXISTS idx_postback_click ON monetag_postbacks(click_id)
         """)
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS chat_messages (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                room TEXT NOT NULL DEFAULT 'general',
+                author_name TEXT NOT NULL,
+                author_type TEXT NOT NULL DEFAULT 'guest',
+                author_id TEXT DEFAULT '',
+                avatar_url TEXT DEFAULT '',
+                reply_to_id INTEGER,
+                reply_preview TEXT DEFAULT '',
+                message TEXT NOT NULL,
+                created_at REAL NOT NULL,
+                ip_hash TEXT DEFAULT ''
+            )
+        """)
+        conn.execute("""
+            CREATE INDEX IF NOT EXISTS idx_chat_room_id ON chat_messages(room, id DESC)
+        """)
         conn.commit()
     log.info(f"[oauth_db] Database initialized at {DB_PATH}")
 
@@ -486,4 +504,147 @@ def get_monetag_postback(click_id: str) -> dict | None:
     except Exception as exc:
         log.error(f"[oauth_db] Error fetching postback {click_id}: {exc}")
     return None
+
+
+CHAT_ROOMS = ("general", "trading", "spawns")
+CHAT_MAX_PER_ROOM = 500
+
+
+def _row_to_chat_dict(row) -> dict:
+    """Serialize a chat_messages SQLite row without exposing internal IP hashes."""
+    return {
+        "id": int(row["id"]),
+        "room": row["room"],
+        "author_name": row["author_name"],
+        "author_type": row["author_type"],
+        "author_id": row["author_id"] or "",
+        "avatar_url": row["avatar_url"] or "",
+        "reply_to_id": row["reply_to_id"],
+        "reply_preview": row["reply_preview"] or "",
+        "message": row["message"],
+        "created_at": float(row["created_at"]),
+    }
+
+
+def save_chat_message(
+    room: str,
+    author_name: str,
+    message: str,
+    author_type: str = "guest",
+    author_id: str = "",
+    avatar_url: str = "",
+    reply_to_id: int | None = None,
+    reply_preview: str = "",
+    ip_hash: str = "",
+) -> dict | None:
+    """Persist a community chat message to SQLite and prune older history beyond CHAT_MAX_PER_ROOM."""
+    clean_room = room if room in CHAT_ROOMS else "general"
+    now = time.time()
+    conn = None
+    try:
+        conn = sqlite3.connect(DB_PATH)
+        conn.row_factory = sqlite3.Row
+        cur = conn.execute(
+            """
+            INSERT INTO chat_messages (
+                room, author_name, author_type, author_id, avatar_url,
+                reply_to_id, reply_preview, message, created_at, ip_hash
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                clean_room,
+                author_name,
+                author_type,
+                str(author_id or ""),
+                avatar_url or "",
+                reply_to_id,
+                reply_preview or "",
+                message,
+                now,
+                ip_hash or "",
+            ),
+        )
+        msg_id = cur.lastrowid
+        conn.execute(
+            """
+            DELETE FROM chat_messages
+            WHERE room = ? AND id NOT IN (
+                SELECT id FROM chat_messages WHERE room = ? ORDER BY id DESC LIMIT ?
+            )
+            """,
+            (clean_room, clean_room, CHAT_MAX_PER_ROOM),
+        )
+        row = conn.execute("SELECT * FROM chat_messages WHERE id = ?", (msg_id,)).fetchone()
+        conn.commit()
+        return _row_to_chat_dict(row) if row else None
+    except Exception as exc:
+        log.error(f"[oauth_db] Error saving chat message: {exc}")
+        return None
+    finally:
+        if conn is not None:
+            conn.close()
+
+
+def get_chat_message_by_id(msg_id: int, room: str | None = None) -> dict | None:
+    """Lookup a single chat message by ID (optionally scoped to a room)."""
+    conn = None
+    try:
+        conn = sqlite3.connect(DB_PATH)
+        conn.row_factory = sqlite3.Row
+        if room and room in CHAT_ROOMS:
+            row = conn.execute(
+                "SELECT * FROM chat_messages WHERE id = ? AND room = ?",
+                (int(msg_id), room),
+            ).fetchone()
+        else:
+            row = conn.execute(
+                "SELECT * FROM chat_messages WHERE id = ?",
+                (int(msg_id),),
+            ).fetchone()
+        return _row_to_chat_dict(row) if row else None
+    except Exception as exc:
+        log.error(f"[oauth_db] Error fetching chat message {msg_id}: {exc}")
+        return None
+    finally:
+        if conn is not None:
+            conn.close()
+
+
+def get_recent_chat_messages(room: str = "general", limit: int = 80, after_id: int = 0) -> list[dict]:
+    """Fetch recent chat messages in chronological ascending order."""
+    clean_room = room if room in CHAT_ROOMS else "general"
+    safe_limit = max(1, min(int(limit or 80), 200))
+    conn = None
+    try:
+        conn = sqlite3.connect(DB_PATH)
+        conn.row_factory = sqlite3.Row
+        if after_id and int(after_id) > 0:
+            rows = conn.execute(
+                """
+                SELECT * FROM chat_messages
+                WHERE room = ? AND id > ?
+                ORDER BY id ASC
+                LIMIT ?
+                """,
+                (clean_room, int(after_id), safe_limit),
+            ).fetchall()
+            return [_row_to_chat_dict(r) for r in rows]
+        rows = conn.execute(
+            """
+            SELECT * FROM chat_messages
+            WHERE room = ?
+            ORDER BY id DESC
+            LIMIT ?
+            """,
+            (clean_room, safe_limit),
+        ).fetchall()
+        rows.reverse()
+        return [_row_to_chat_dict(r) for r in rows]
+    except Exception as exc:
+        log.error(f"[oauth_db] Error fetching chat messages for {clean_room}: {exc}")
+        return []
+    finally:
+        if conn is not None:
+            conn.close()
+
 

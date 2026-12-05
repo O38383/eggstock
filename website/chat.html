@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html class="dark" lang="en-US">
+<head>
+<!-- Google Analytics 4 (Analytics only — NO ADS on Chat) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1M2RBE0TMZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-1M2RBE0TMZ');
+</script>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>EggStock Community Chat (100% Ad-Free) — Steal An Egg Live Trading &amp; Spawn Talk</title>
+<meta name="description" content="Join the 100% ad-free Steal An Egg live community chat on EggStock. Discuss live egg spawns, arrange pet trades in #trading, and coordinate hunts in real time with zero ads or popups."/>
+<meta name="author" content="EggStock"/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://www.eggstock.xyz/chat"/>
+
+<!-- Open Graph / Social -->
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://www.eggstock.xyz/chat"/>
+<meta property="og:title" content="EggStock Community Chat (100% Ad-Free) — Steal An Egg"/>
+<meta property="og:description" content="Real-time ad-free community chat for Steal An Egg players: #general hangout, #trading deals, and live #spawns alerts."/>
+<meta property="og:image" content="https://www.eggstock.xyz/images/branding/banner.png"/>
+<meta name="theme-color" content="#00f0ff"/>
+
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=3"/>
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=3"/>
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=3"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3"/>
+<link rel="manifest" href="/site.webmanifest?v=3"/>
+<meta name="google-site-verification" content="google2dcf6b5ce2c3be8e"/>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet"/>
+
+<style>
+    :root {
+        color-scheme: dark;
+        --target-size: 24px;
+        --surface-chat: #0d111a;
+        --scrollbar-thumb: #00f0ff;
+        --scrollbar-track: #0a0d14;
+    }
+    @media (pointer: coarse) {
+        :root {
+            --target-size: 44px;
+        }
+    }
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+    html {
+        scroll-padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+    }
+    body {
+        margin: 0;
+        min-block-size: 100dvh;
+        background-color: #0a0d14;
+        background-image: radial-gradient(rgba(0, 240, 255, 0.1) 1.2px, transparent 1.2px);
+        background-size: 24px 24px;
+        font-family: 'Inter', sans-serif;
+        color: #dfe2f1;
+        overflow-wrap: break-word;
+    }
+    .font-display { font-family: 'Space Grotesk', sans-serif; }
+    .font-mono-data { font-family: 'JetBrains Mono', monospace; }
+    h1, h2, h3 { text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+    img, video { max-inline-size: 100%; block-size: auto; }
+    :where(a, code) { overflow-wrap: anywhere; }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+        position: absolute !important;
+        clip-path: inset(50%) !important;
+        overflow: hidden !important;
+        width: 1px !important;
+        height: 1px !important;
+        margin: -1px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        white-space: nowrap !important;
+    }
+    .skip-link:focus {
+        position: fixed;
+        top: 0.75rem;
+        left: 0.75rem;
+        z-index: 100;
+        background: #fbff00;
+        color: #000;
+        padding: 0.6rem 1rem;
+        border: 2px solid #000;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 800;
+        text-decoration: none;
+    }
+
+    :where(a, button, input, textarea, select):focus-visible {
+        outline: 3px solid #00f0ff;
+        outline-offset: 2px;
+    }
+    :where(button, input:not([type="checkbox"], [type="radio"]), textarea, nav a) {
+        min-block-size: var(--target-size);
+    }
+    @media (pointer: coarse) {
+        :where(button, [role="button"], nav a) {
+            min-inline-size: var(--target-size);
+        }
+    }
+
+    .neo-card {
+        background: #131722;
+        border: 2px solid #000;
+        box-shadow: 4px 4px 0px #000;
+    }
+    .neo-btn {
+        border: 2px solid #000;
+        box-shadow: 3px 3px 0px #000;
+        transition: transform 0.08s ease, background-color 0.12s ease;
+    }
+    .neo-btn:active {
+        transform: translate(2px, 2px);
+        box-shadow: 1px 1px 0px #000;
+    }
+
+    /* Full-viewport responsive app shell */
+    .chat-app-shell {
+        display: flex;
+        flex-direction: column;
+        min-block-size: 100dvh;
+    }
+    @media (min-width: 1024px) {
+        .chat-app-shell {
+            block-size: 100dvh;
+        }
+    }
+
+    /* Custom Scrollbar (customize-scrollbar-color-and-thickness) */
+    .chat-feed {
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+        container-type: scroll-state;
+        scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+        scrollbar-width: thin;
+        position: relative;
+        background: var(--surface-chat);
+    }
+    @supports not (scrollbar-color: auto) {
+        .chat-feed {
+            scrollbar-width: auto;
+        }
+        .chat-feed::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        .chat-feed::-webkit-scrollbar-thumb {
+            background: var(--scrollbar-thumb);
+            border: 2px solid #000;
+        }
+        .chat-feed::-webkit-scrollbar-track {
+            background: var(--scrollbar-track);
+        }
+    }
+
+    /* Scrollability affordance hints */
+    .chat-feed::before,
+    .chat-feed::after {
+        content: "";
+        display: block;
+        position: sticky;
+        block-size: 0.75rem;
+        z-index: 2;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.2s;
+        flex-shrink: 0;
+    }
+    .chat-feed::before {
+        inset-block-start: 0;
+        margin-block-end: -0.75rem;
+        background: radial-gradient(farthest-side at 50% 0, rgba(0, 240, 255, 0.25), transparent);
+    }
+    .chat-feed::after {
+        inset-block-end: 0;
+        margin-block-start: -0.75rem;
+        background: radial-gradient(farthest-side at 50% 100%, rgba(0, 240, 255, 0.25), transparent);
+    }
+    @container scroll-state(scrollable: block-start) {
+        .chat-feed::before { opacity: 1; }
+    }
+    @container scroll-state(scrollable: block-end) {
+        .chat-feed::after { opacity: 1; }
+    }
+    @supports not (container-type: scroll-state) {
+        .chat-feed.more-start::before { opacity: 1; }
+        .chat-feed.more-end::after { opacity: 1; }
+    }
+
+    /* Scroll target on initial load (scroll-target-on-load) */
+    .initial-scroll-target {
+        scroll-initial-target: nearest;
+    }
+
+    /* Jump to Latest pill (scroll-position-aware-elements) */
+    .jump-latest-btn {
+        opacity: 0;
+        visibility: hidden;
+        translate: 0 10px;
+        transition: opacity 0.2s ease, visibility 0.2s, translate 0.2s ease;
+    }
+    .jump-latest-btn.is-visible {
+        opacity: 1;
+        visibility: visible;
+        translate: 0 0;
+    }
+
+    /* Prevent iOS auto-zoom (<16px) on form controls */
+    .chat-input-control {
+        font: inherit;
+        font-size: max(1rem, 1em);
+    }
+    .composer-safe {
+        padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+    }
+    .msg-text {
+        overflow-wrap: break-word;
+        white-space: pre-wrap;
+    }
+</style>
+</head>
+<body class="chat-app-shell">
+<a href="#chat-heading" class="skip-link visually-hidden">Skip to live chat</a>
+
+<!-- TOP NAVIGATION BAR -->
+<header class="sticky top-0 z-40 w-full bg-[#0a0d14]/95 backdrop-blur-md border-b-2 border-black shrink-0">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+            <a href="/" class="flex items-center gap-2 no-underline shrink-0">
+                <img alt="EggStock Logo" class="w-8 h-8 rounded border-2 border-black object-contain bg-[#131722] p-0.5" src="/logo.png" width="32" height="32"/>
+                <span class="font-display font-black text-base sm:text-xl uppercase tracking-tight text-[#00f0ff]">EggStock</span>
+            </a>
+            <span class="bg-[#00ff66] text-black text-[10px] font-mono-data font-black px-2 py-0.5 uppercase border border-black shadow-[1.5px_1.5px_0px_#000] flex items-center gap-1 shrink-0">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">verified_user</span>
+                <span>100% Ad-Free Chat</span>
+            </span>
+        </div>
+
+        <nav aria-label="Primary" class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-mono-data font-bold uppercase">
+            <a href="/" class="text-slate-300 hover:text-[#00f0ff] px-2 py-1 no-underline inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">radar</span>
+                <span>Radar</span>
+            </a>
+            <a href="/prediction" class="text-[#fbff00] hover:text-white px-2 py-1 no-underline inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">query_stats</span>
+                <span>Predict</span>
+            </a>
+            <a href="/values" class="text-slate-300 hover:text-[#00f0ff] px-2 py-1 no-underline hidden sm:inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">payments</span>
+                <span>Values</span>
+            </a>
+            <a href="/codes" class="text-slate-300 hover:text-[#fbff00] px-2 py-1 no-underline hidden sm:inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">confirmation_number</span>
+                <span>Codes</span>
+            </a>
+            <a href="/chat" aria-current="page" class="bg-[#00f0ff] text-black px-2.5 py-1 border border-black no-underline inline-flex items-center gap-1 font-black">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">forum</span>
+                <span>Chat</span>
+            </a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+            <div class="bg-[#131722] border border-black px-2.5 py-1 text-xs font-mono-data flex items-center gap-1.5" title="Chatters connected right now">
+                <span id="ws-status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse" aria-hidden="true"></span>
+                <span id="online-count-badge" class="text-[#00ff66] font-bold">1 online</span>
+            </div>
+
+            <button type="button" id="chat-sound-btn" aria-pressed="false" aria-label="Toggle incoming message sound" class="bg-[#181d2c] hover:bg-[#23293d] text-slate-300 px-2.5 py-1 neo-btn text-xs font-mono-data font-bold inline-flex items-center gap-1 cursor-pointer">
+                <span id="chat-sound-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">volume_off</span>
+                <span class="hidden md:inline">Ding</span>
+            </button>
+
+            <a id="chat-discord-login" href="/api/auth/discord/login" class="bg-[#5865f2] hover:bg-[#4752c4] text-white px-2.5 py-1 neo-btn text-xs font-bold uppercase no-underline inline-flex items-center gap-1">
+                <span>Discord</span>
+            </a>
+            <div id="chat-discord-badge" class="hidden items-center gap-1.5 bg-[#181d2c] border-2 border-black px-2 py-1 text-xs font-mono-data">
+                <img id="chat-discord-avatar" src="" alt="" class="w-5 h-5 rounded-full border border-black object-cover"/>
+                <span id="chat-discord-name" class="text-[#00f0ff] font-bold max-w-[100px] truncate"></span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- LIVE SPAWN TICKER STRIP (AUTO-UPDATES OVER WEBSOCKET) -->
+<div class="bg-[#131722] border-b-2 border-black px-3 sm:px-6 py-1.5 text-xs font-mono-data shrink-0">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+            <span class="bg-[#ff00ff] text-black text-[10px] font-black px-1.5 py-0.5 uppercase border border-black shrink-0">LIVE DROP</span>
+            <span id="chat-radar-drop" class="text-white font-bold truncate">Waiting for latest egg drop...</span>
+        </div>
+        <div class="flex items-center gap-3 text-[11px] text-slate-300 shrink-0">
+            <span>Next Wave: <strong id="chat-radar-wave" class="text-[#00f0ff]">--:--</strong></span>
+            <span class="hidden sm:inline">Roblox Playing: <strong id="chat-radar-players" class="text-[#00ff66]">--</strong></span>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN CHAT WORKSPACE -->
+<main class="max-w-7xl w-full mx-auto px-2 sm:px-6 py-3 sm:py-4 flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+    <!-- LEFT / CENTER: LIVE CHAT PANEL -->
+    <section aria-labelledby="chat-heading" class="lg:col-span-9 neo-card flex flex-col min-h-[70dvh] lg:min-h-0 lg:h-full overflow-hidden">
+        <!-- Room Switcher Header -->
+        <div class="bg-[#181d2c] border-b-2 border-black p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shrink-0">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <h1 id="chat-heading" tabindex="-1" class="font-display font-black text-base sm:text-lg uppercase text-white tracking-tight">
+                    💬 #general — Community Hangout
+                </h1>
+            </div>
+
+            <nav aria-label="Chat rooms" class="flex flex-wrap items-center gap-1.5">
+                <button type="button" class="room-btn bg-[#00f0ff] text-black font-mono-data font-black text-xs px-3 py-1.5 neo-btn cursor-pointer" data-room="general" aria-pressed="true">
+                    💬 #general
+                </button>
+                <button type="button" class="room-btn bg-[#131722] hover:bg-[#23293d] text-slate-200 font-mono-data font-bold text-xs px-3 py-1.5 neo-btn cursor-pointer" data-room="trading" aria-pressed="false">
+                    🤝 #trading
+                </button>
+                <button type="button" class="room-btn bg-[#131722] hover:bg-[#23293d] text-slate-200 font-mono-data font-bold text-xs px-3 py-1.5 neo-btn cursor-pointer" data-room="spawns" aria-pressed="false">
+                    🚨 #spawns
+                </button>
+            </nav>
+        </div>
+
+        <!-- Screen-reader polite announcer & critical alert bar -->
+        <div id="chat-live-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+        <div id="chat-error-banner" role="alert" class="hidden bg-red-950 border-b-2 border-black text-red-200 px-3 py-2 text-xs font-mono-data font-bold flex items-center justify-between gap-2 shrink-0">
+            <span id="chat-error-text"></span>
+            <button type="button" id="chat-error-close" class="text-white hover:text-red-300 px-2 font-bold cursor-pointer" aria-label="Dismiss error">✕</button>
+        </div>
+
+        <!-- Message Thread -->
+        <div id="chat-feed-wrap" class="relative flex-1 min-h-0 flex flex-col">
+            <ol id="chat-feed" class="chat-feed flex-1 p-3 sm:p-4 space-y-2.5 list-none m-0" aria-label="Chat messages">
+                <li id="chat-loading-item" class="text-center text-xs font-mono-data text-slate-400 py-8 initial-scroll-target">
+                    Connecting to EggStock ad-free chat...
+                </li>
+            </ol>
+
+            <button type="button" id="jump-latest-btn" class="jump-latest-btn absolute right-4 bottom-3 z-10 bg-[#fbff00] hover:bg-white text-black font-mono-data font-black text-xs px-3 py-1.5 neo-btn cursor-pointer inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_downward</span>
+                <span>Jump to Latest</span>
+            </button>
+        </div>
+
+        <!-- Typing & Reply Context Bar -->
+        <div class="bg-[#111520] border-t-2 border-black px-3 py-1.5 text-[11px] font-mono-data flex flex-wrap items-center justify-between gap-2 shrink-0">
+            <span id="typing-indicator" class="text-slate-400 min-h-[1rem]">No ads, no popups — be respectful &amp; never share passwords.</span>
+            <span id="connection-mode-label" class="text-slate-400">Connecting...</span>
+        </div>
+
+        <div id="reply-bar" class="hidden bg-[#181d2c] border-t border-black px-3 py-1.5 text-xs font-mono-data flex items-center justify-between gap-2 shrink-0">
+            <div class="truncate text-[#00f0ff]">
+                Replying to <strong id="reply-preview-text" class="text-white"></strong>
+            </div>
+            <button type="button" id="cancel-reply-btn" class="text-slate-300 hover:text-white px-2 font-bold cursor-pointer" aria-label="Cancel reply">✕ Cancel</button>
+        </div>
+
+        <!-- Quick Pet/Trade Chips & Nickname + Composer -->
+        <div class="bg-[#131722] border-t-2 border-black p-2.5 sm:p-3 composer-safe space-y-2 shrink-0">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div id="guest-identity-row" class="flex items-center gap-2">
+                    <label for="guest-name-input" class="text-[11px] font-mono-data font-bold uppercase text-slate-300 shrink-0">Nickname:</label>
+                    <input
+                        id="guest-name-input"
+                        name="guest_name"
+                        type="text"
+                        maxlength="20"
+                        autocomplete="nickname"
+                        autocorrect="off"
+                        autocapitalize="none"
+                        spellcheck="false"
+                        placeholder="EggHunter"
+                        class="chat-input-control bg-[#0a0d14] text-[#00f0ff] font-mono-data text-xs px-2.5 py-1 border-2 border-black w-36 sm:w-44"
+                    />
+                </div>
+                <div class="flex flex-wrap items-center gap-1" aria-label="Quick message tags">
+                    <button type="button" class="quick-chip bg-[#181d2c] hover:bg-[#23293d] text-slate-200 border border-black px-2 py-0.5 text-[11px] font-mono-data cursor-pointer" data-insert="LF Kitsune ">LF Kitsune</button>
+                    <button type="button" class="quick-chip bg-[#181d2c] hover:bg-[#23293d] text-slate-200 border border-black px-2 py-0.5 text-[11px] font-mono-data cursor-pointer" data-insert="FT Nightflame ">FT Nightflame</button>
+                    <button type="button" class="quick-chip bg-[#181d2c] hover:bg-[#23293d] text-slate-200 border border-black px-2 py-0.5 text-[11px] font-mono-data cursor-pointer" data-insert="W/F/L? ">W/F/L?</button>
+                    <button type="button" class="quick-chip bg-[#181d2c] hover:bg-[#23293d] text-slate-200 border border-black px-2 py-0.5 text-[11px] font-mono-data cursor-pointer" data-insert="🥚 ">🥚</button>
+                    <button type="button" class="quick-chip bg-[#181d2c] hover:bg-[#23293d] text-slate-200 border border-black px-2 py-0.5 text-[11px] font-mono-data cursor-pointer" data-insert="🔥 ">🔥</button>
+                </div>
+            </div>
+
+            <form id="chat-form" action="/api/chat" method="POST" class="flex items-end gap-2">
+                <div class="flex-1 min-w-0">
+                    <label for="chat-input" class="visually-hidden">Chat message (maximum 300 characters)</label>
+                    <textarea
+                        id="chat-input"
+                        name="message"
+                        rows="1"
+                        maxlength="300"
+                        enterkeyhint="send"
+                        required
+                        aria-describedby="chat-char-hint"
+                        placeholder="Say hi, share a spawn sighting, or post a trade offer..."
+                        class="chat-input-control w-full bg-[#0a0d14] text-white px-3 py-2 border-2 border-black resize-y min-h-[44px] max-h-28"
+                    ></textarea>
+                    <div id="chat-char-hint" class="text-[10px] font-mono-data text-slate-400 mt-1 flex justify-between">
+                        <span>Enter to send • Shift+Enter for new line</span>
+                        <span id="chat-char-count">0 / 300</span>
+                    </div>
+                </div>
+                <button type="submit" id="chat-send-btn" class="bg-[#00ff66] hover:bg-[#5aff9d] text-black font-display font-black text-xs sm:text-sm uppercase px-4 sm:px-5 py-2.5 neo-btn cursor-pointer shrink-0 inline-flex items-center gap-1.5 min-h-[44px]">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+                    <span>Send</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- RIGHT SIDEBAR: COMMUNITY INFO & AD-FREE PROMISE -->
+    <aside aria-label="Community & Live Stock Sidebar" class="lg:col-span-3 space-y-4 overflow-y-auto">
+        <div class="neo-card p-4 space-y-2.5">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#00ff66]" aria-hidden="true"></span>
+                <h2 class="font-display font-black text-sm uppercase text-white">Why Ad-Free Chat?</h2>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+                This chat page contains <strong>zero popups, zero popunders, and zero ad scripts</strong> so you can trade and talk smoothly with other Steal An Egg players.
+            </p>
+            <ul class="text-[11px] font-mono-data text-slate-300 space-y-1.5 list-none p-0 m-0">
+                <li>✅ Click any username to <strong>@mention</strong></li>
+                <li>✅ Click <strong>Reply</strong> to quote an offer</li>
+                <li>✅ External links are blocked against scam links</li>
+                <li>✅ Log in via <strong>Discord</strong> for a verified badge</li>
+            </ul>
+        </div>
+
+        <div class="neo-card p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+                <h2 class="font-display font-black text-sm uppercase text-[#00f0ff]">Live Rooms</h2>
+                <span class="text-[10px] font-mono-data text-slate-400 uppercase">Instant Sync</span>
+            </div>
+            <div class="space-y-1.5 text-xs font-mono-data">
+                <div class="bg-[#0a0d14] border border-black p-2 flex justify-between items-center">
+                    <span>💬 #general</span>
+                    <span id="room-count-general" class="text-[#00f0ff] font-bold">0</span>
+                </div>
+                <div class="bg-[#0a0d14] border border-black p-2 flex justify-between items-center">
+                    <span>🤝 #trading</span>
+                    <span id="room-count-trading" class="text-[#fbff00] font-bold">0</span>
+                </div>
+                <div class="bg-[#0a0d14] border border-black p-2 flex justify-between items-center">
+                    <span>🚨 #spawns</span>
+                    <span id="room-count-spawns" class="text-[#ff00ff] font-bold">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="neo-card p-4 space-y-2">
+            <h2 class="font-display font-black text-sm uppercase text-white">Local Controls</h2>
+            <p class="text-[11px] text-slate-400">Muted users are hidden only in your browser.</p>
+            <button type="button" id="clear-muted-btn" class="w-full bg-[#181d2c] hover:bg-[#23293d] text-slate-200 text-xs font-mono-data font-bold py-2 px-3 neo-btn cursor-pointer">
+                Reset Muted Users (<span id="muted-count">0</span>)
+            </button>
+        </div>
+    </aside>
+
+</main>
+
+<script defer src="/chat.js?v=20261205"></script>
+</body>
+</html>
