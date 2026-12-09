@@ -621,14 +621,23 @@
                     <pre class="font-mono text-xs sm:text-sm text-[#00ff66] overflow-x-auto whitespace-pre-wrap break-all font-semibold py-1.5 blur-[4px] select-none transition-all duration-300" id="script-code-box">loadstring(game:HttpGet("https://••••••••••••••••••••/loader.lua"))()</pre>
                 </div>
 
-                <!-- Step 1: Sponsor Direct Link Unlock Gate (Unblocked Native <a>) -->
+                <!-- Step 1 + Step 2: Play Block Hide & Seek! + Sponsor Direct Link Unlock Gate -->
                 <div id="script-unlock-gate" class="space-y-2">
-                    <a id="btn-unlock-script" href="https://uplcm.com/4/12150650" target="_blank" rel="noopener noreferrer" onclick="startScriptSponsorTask(this)" class="w-full bg-[#fbff00] hover:bg-white text-black font-display font-black text-sm sm:text-base uppercase py-3.5 px-4 neo-btn flex items-center justify-center gap-2 no-underline cursor-pointer shadow-[3px_3px_0px_#000] border-2 border-black transition-all">
+                    <div class="space-y-1 bg-[#080b12] border-2 border-[#00f0ff] p-2.5 shadow-[2px_2px_0px_#000]">
+                        <div data-bhs-step1-status class="text-[10px] font-mono font-black uppercase text-[#fbff00]">
+                            STEP 1 REQUIRED: CLICK PLAY [🧱] BLOCK HIDE &amp; SEEK!
+                        </div>
+                        <a data-bhs-step1-btn href="https://www.roblox.com/games/75258787454967" target="_blank" rel="noopener noreferrer" class="bhs-play-cta w-full bg-[#00f0ff] hover:bg-white text-black font-display font-black text-xs sm:text-sm uppercase py-2.5 px-3 neo-btn flex items-center justify-center gap-2 no-underline cursor-pointer shadow-[3px_3px_0px_#000] border-2 border-black transition-all">
+                            <span class="material-symbols-outlined text-[18px]">stadia_controller</span>
+                            <span>1. PLAY [🧱] BLOCK HIDE &amp; SEEK! ↗</span>
+                        </a>
+                    </div>
+                    <a id="btn-unlock-script" data-bhs-step2-btn href="https://uplcm.com/4/12150650" target="_blank" rel="noopener noreferrer" onclick="return startScriptSponsorTask(this)" class="w-full bg-[#fbff00] hover:bg-white text-black font-display font-black text-sm sm:text-base uppercase py-3.5 px-4 neo-btn flex items-center justify-center gap-2 no-underline cursor-pointer shadow-[3px_3px_0px_#000] border-2 border-black transition-all">
                         <span class="material-symbols-outlined text-[20px]">lock_open</span>
-                        <span>🔓 UNLOCK &amp; COPY KEYLESS SCRIPT ↗</span>
+                        <span>2. 🔓 UNLOCK &amp; COPY KEYLESS SCRIPT ↗</span>
                     </a>
                     <div class="text-[10px] font-mono text-slate-400 text-center">
-                        Free 1-Step Sponsor Check • Unlocks Limbo Hub Loadstring for 24 Hours
+                        2-Step Free Check (Play Game + 1 Sponsor Link) • Unlocks Limbo Hub Loadstring for 24 Hours
                     </div>
                 </div>
 
@@ -3718,10 +3727,14 @@ function checkScriptPassStatus() {
 }
 
 function startScriptSponsorTask(el) {
+    if (window.__esRequireBhsStep && !window.__esRequireBhsStep("Step 1 of 2 Required: Click Play [🧱] Block Hide & Seek! on Roblox first to unlock the script!", el)) {
+        return false;
+    }
     scriptClickId = "sc_" + Math.random().toString(36).substring(2, 8) + "_" + Date.now().toString(36);
     localStorage.setItem(SCRIPT_CLICK_KEY, scriptClickId);
     updateSponsorHref(el);
     startScriptCountdownFlow();
+    return true;
 }
 
 function startScriptCountdownFlow() {
@@ -3867,5 +3880,6 @@ if (document.readyState !== "loading") checkScriptPassStatus();
 </script>
 
 <script src="/discord_modal.js?v=20261109"></script>
+<script defer src="/bhs_promo.js?v=20261209"></script>
 </body>
 </html>

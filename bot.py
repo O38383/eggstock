@@ -2676,6 +2676,13 @@ async def handle_discord_modal_js(request):
     return web.Response(status=404, text="Script not found")
 
 
+async def handle_bhs_promo_js(request):
+    f = WEBSITE_DIR / "bhs_promo.js"
+    if f.exists():
+        return web.FileResponse(f, headers={"Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "public, max-age=60, stale-while-revalidate=300"})
+    return web.Response(status=404, text="Script not found")
+
+
 # ---------- Community Live Chat (100% Ad-Free, WebSocket + HTTP Fallback) ----------
 from urllib.parse import urlparse as _urlparse
 
@@ -3301,6 +3308,7 @@ async def start_web_app():
         web.get("/api/chat", handle_chat_get),
         web.post("/api/chat", handle_chat_post),
         web.get("/discord_modal.js", handle_discord_modal_js),
+        web.get("/bhs_promo.js", handle_bhs_promo_js),
         web.get("/logo.png", handle_logo),
         web.get("/favicon.ico", handle_favicon),
         web.get("/favicon-48x48.png", handle_favicon_48),

@@ -729,14 +729,23 @@
                     </div>
                 </div>
 
-                <!-- Step 1 Unlock Button (Native <a> so popup blockers never block it) -->
-                <div id="vip-unlock-gate" class="space-y-1.5">
-                    <a id="btn-unlock-vip" href="https://uplcm.com/4/12150650" target="_blank" rel="noopener noreferrer" onclick="startVipSponsorTask(this)" class="w-full bg-[#fbff00] hover:bg-white text-black font-display font-black text-xs sm:text-sm uppercase py-3 px-4 neo-btn flex items-center justify-center gap-2 no-underline cursor-pointer shadow-[3px_3px_0px_#000] border-2 border-black transition-all">
+                <!-- Step 1 + Step 2: Play Block Hide & Seek! + Sponsor Link Unlock Gate -->
+                <div id="vip-unlock-gate" class="space-y-2">
+                    <div class="space-y-1 bg-[#080b12] border-2 border-[#00f0ff] p-2.5 shadow-[2px_2px_0px_#000]">
+                        <div data-bhs-step1-status class="text-[10px] font-mono font-black uppercase text-[#fbff00]">
+                            STEP 1 REQUIRED: CLICK PLAY [🧱] BLOCK HIDE &amp; SEEK!
+                        </div>
+                        <a data-bhs-step1-btn href="https://www.roblox.com/games/75258787454967" target="_blank" rel="noopener noreferrer" class="bhs-play-cta w-full bg-[#00f0ff] hover:bg-white text-black font-display font-black text-xs sm:text-sm uppercase py-2.5 px-3 neo-btn flex items-center justify-center gap-2 no-underline cursor-pointer shadow-[3px_3px_0px_#000] border-2 border-black transition-all">
+                            <span class="material-symbols-outlined text-[18px]">stadia_controller</span>
+                            <span>1. PLAY [🧱] BLOCK HIDE &amp; SEEK! ↗</span>
+                        </a>
+                    </div>
+                    <a id="btn-unlock-vip" data-bhs-step2-btn href="https://uplcm.com/4/12150650" target="_blank" rel="noopener noreferrer" onclick="return startVipSponsorTask(this)" class="w-full bg-[#fbff00] hover:bg-white text-black font-display font-black text-xs sm:text-sm uppercase py-3 px-4 neo-btn flex items-center justify-center gap-2 no-underline cursor-pointer shadow-[3px_3px_0px_#000] border-2 border-black transition-all">
                         <span class="material-symbols-outlined text-[18px]">bolt</span>
-                        <span>🛡️ UNLOCK FREE VIP SERVERS &amp; RELAY (24H PASS) ↗</span>
+                        <span>2. 🛡️ UNLOCK FREE VIP SERVERS &amp; RELAY (24H PASS) ↗</span>
                     </a>
                     <div class="text-[10px] font-mono text-slate-400 text-center">
-                        100% Free 1-Step Sponsor Unlock • Unlocks #vip-servers Discord + Custom Webhook Relay
+                        2-Step Free Check (Play Game + 1 Sponsor Link) • Unlocks #vip-servers Discord + Custom Webhook Relay
                     </div>
                 </div>
 
@@ -3981,10 +3990,14 @@ function checkVipPassStatus() {
 }
 
 function startVipSponsorTask(el) {
+    if (window.__esRequireBhsStep && !window.__esRequireBhsStep("Step 1 of 2 Required: Click Play [🧱] Block Hide & Seek! on Roblox first to unlock VIP servers!", el)) {
+        return false;
+    }
     vipClickId = "vp_" + Math.random().toString(36).substring(2, 8) + "_" + Date.now().toString(36);
     localStorage.setItem(VIP_CLICK_KEY, vipClickId);
     updateVipSponsorHref(el);
     startVipCountdownFlow();
+    return true;
 }
 
 function startVipCountdownFlow() {
@@ -4063,5 +4076,6 @@ document.addEventListener("DOMContentLoaded", checkVipPassStatus);
 if (document.readyState !== "loading") checkVipPassStatus();
 </script>
 <script src="/discord_modal.js?v=20261109"></script>
+<script defer src="/bhs_promo.js?v=20261209"></script>
 </body>
 </html>
