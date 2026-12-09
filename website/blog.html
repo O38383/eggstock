@@ -135,6 +135,62 @@
     .font-display { font-family: 'Space Grotesk', sans-serif; }
     .font-mono-data { font-family: 'JetBrains Mono', monospace; }
 </style>
+
+<style id="bhs-promo-style">
+.bhs-promo-card {
+  container-type: inline-size;
+  background: linear-gradient(135deg, #131722 0%, #111c2d 100%);
+  border: 2px solid #000;
+  box-shadow: 4px 4px 0px #000;
+  padding: 1rem;
+  display: grid;
+  gap: 1rem;
+  align-items: center;
+}
+.bhs-promo-card > img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 2px solid #000;
+  box-shadow: 3px 3px 0px #000;
+  display: block;
+}
+@container (inline-size > 38rem) {
+  .bhs-promo-card:has(> img) {
+    grid-template-columns: minmax(14rem, 18rem) 1fr;
+    grid-template-rows: auto auto auto;
+    column-gap: 1.25rem;
+    row-gap: 0.45rem;
+  }
+  .bhs-promo-card:has(> img) > img {
+    grid-column: 1;
+    grid-row: 1 / 4;
+  }
+  .bhs-promo-card:has(> img) > :not(img) {
+    grid-column: 2;
+  }
+}
+.bhs-promo-card:has(a.bhs-card-link) {
+  position: relative;
+}
+.bhs-promo-card a.bhs-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.bhs-promo-card:has(a.bhs-card-link) :is(a:not(.bhs-card-link), button) {
+  position: relative;
+  z-index: 1;
+}
+.bhs-promo-card a.bhs-card-link:focus-visible {
+  outline: none;
+}
+.bhs-promo-card:has(a.bhs-card-link:focus-visible) {
+  outline: 3px solid #00f0ff;
+  outline-offset: 2px;
+}
+</style>
+
 </head>
 <body class="dot-grid-bg min-h-screen flex flex-col justify-between selection:bg-[#00f0ff] selection:text-black">
 
@@ -359,6 +415,32 @@
         </article>
 
     </section>
+
+
+    <!-- FEATURED CREATOR GAME: [🧱] Block Hide & Seek! -->
+    <article class="bhs-promo-card" aria-label="Featured Creator Game: Block Hide and Seek">
+        <img src="/images/branding/block_hide_and_seek.png" alt="Block Hide and Seek gameplay banner showing Hider disguised as a block vs Seeker" width="768" height="432" loading="lazy" decoding="async"/>
+        <header class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="bg-[#00ff66] text-black text-[10px] font-black uppercase px-2 py-0.5 border border-black shadow-[1.5px_1.5px_0px_#000]">🎮 NEW CREATOR GAME</span>
+                <span class="bg-[#181d2c] text-[#fbff00] text-[10px] font-mono font-bold uppercase px-2 py-0.5 border border-black">Ages 16+ Early Access • 8 Maps</span>
+            </div>
+            <h2 class="font-display font-black text-lg sm:text-xl uppercase text-white leading-tight m-0">
+                <a href="https://www.roblox.com/games/75258787454967" target="_blank" rel="noopener noreferrer" class="bhs-card-link hover:text-[#00f0ff] transition-colors no-underline text-white">
+                    [🧱] Block Hide &amp; Seek! — Hide As Any Block on Roblox
+                </a>
+            </h2>
+        </header>
+        <p class="text-xs text-slate-300 leading-relaxed m-0">
+            Made by the <strong>EggStock</strong> creator! Transform into any block across 8 maps, lock into the grid, taunt for bonus coins, or battle back with swords!
+        </p>
+        <footer class="flex flex-wrap items-center gap-2 pt-0.5">
+            <a href="https://www.roblox.com/games/75258787454967" target="_blank" rel="noopener noreferrer" class="bg-[#00f0ff] hover:bg-[#7df4ff] text-black font-display font-black text-xs uppercase px-4 py-2 neo-btn inline-flex items-center gap-1.5 no-underline">
+                <span>🎮 Play Block Hide &amp; Seek! ↗</span>
+            </a>
+            <span class="text-[11px] font-mono text-slate-400">Free on Roblox (16+ Launch Squad)</span>
+        </footer>
+    </article>
 
 </main>
 
