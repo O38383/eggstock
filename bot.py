@@ -1838,6 +1838,9 @@ async def security_middleware(request, handler):
     # Remove server banner if present
     response.headers.pop("Server", None)
 
+    if response.status >= 400 and "Cache-Control" not in response.headers:
+        response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate"
+
     return response
 
 
