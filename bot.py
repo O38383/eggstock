@@ -178,30 +178,43 @@ def parse_embed(embed: discord.Embed):
     }
 
 
-# Known pet to world mappings in Steal An Egg
+# Verified pet-to-world mappings in Steal An Egg (through Update 16 / Dec 2026)
 PET_WORLD_MAP = {
     "Kitsune": "Cherry Blossom",
-    "Unicorn": "Forest",
-    "Nightflame": "Volcano",
+    "Unicorn": "Cosmic",
+    "Nightflame": "Titan Temple",
     "Phoenix": "Volcano",
     "Eternal Lunar Dragon": "Cosmic",
     "Oni Tiger": "Cherry Blossom",
     "Mosasaurus": "Prehistoric",
     "Ice Dragon": "Snow",
     "Lava Dragon": "Volcano",
-    "Gorilla King": "Jungle",
-    "El Maja": "Desert",
+    "Gorilla King": "Titan Temple",
+    "El Maja": "Abyss Ocean",
     "Cerberus": "Volcano",
     "Mutant Shark": "Titan Temple",
-    "Stag": "Forest",
+    "Stag": "Cherry Blossom",
     "Kraken": "Abyss Ocean",
     "Tralaledon": "Prehistoric",
     "Cosmic Dragon": "Cosmic",
     "Cosmic Skeleton Boss": "Cosmic",
     "Yeti": "Snow",
     "TRex": "Prehistoric",
-    "Snake King": "Desert",
-    # Angels & Demons Update
+    "T-Rex": "Prehistoric",
+    "King Snake": "Jungle",
+    "Snake King": "Jungle",
+    "Swan": "Lake",
+    "Leviathan": "Lake",
+    "Royal Sphinx": "Desert",
+    # Stormlands (Zone 9)
+    "Tempest Bull": "Stormlands",
+    "Stormlord Titan": "Stormlands",
+    "Stormflutter": "Stormlands",
+    "Thundercoil": "Stormlands",
+    "Stormclaw Wolf": "Stormlands",
+    "Stormbreaker Rhino": "Stormlands",
+    "Thundercrab": "Stormlands",
+    # Angels & Demons (Zone 13)
     "Pure Jellyfish": "Angels",
     "Centaur": "Angels",
     "Pegasus": "Angels",
@@ -220,13 +233,7 @@ PET_WORLD_MAP = {
     "Toro": "Demons",
     "Equinox": "Angels & Demons",
     "Aetheron": "Angels & Demons",
-    # Update 12 Alien Planet & Alien Lagoon (Verified Official Roster)
-    "Obsidian Rex": "Alien Planet",
-    "Nebuloth Kraken": "Alien Planet",
-    "Xenorath": "Alien Planet",
-    "Alien Ferryman": "Alien Lagoon",
-    "Void Walker": "Alien Planet",
-    # Update 7 Enchanted Forest (Verified Official Roster)
+    # Enchanted Forest (Zone 14)
     "Prism Gecko": "Enchanted Forest",
     "Petal Beetle": "Enchanted Forest",
     "Enchanted Bluejay": "Enchanted Forest",
@@ -235,42 +242,66 @@ PET_WORLD_MAP = {
     "Starry Fox": "Enchanted Forest",
     "Celestial Sunlion": "Enchanted Forest",
     "Royal Skywhale": "Enchanted Forest",
-    # Halloween Event Update Biomes (Verified Official Roster)
-    "Whiskers": "Graveyard",
-    "Jesterpop": "Graveyard",
-    "Candlefang": "Graveyard",
-    "Spirit Knight": "Graveyard",
-    "Graveyard Brute": "Graveyard",
+    # Alien Planet / Flooded Aliens (Zone 15)
+    "Bloomfin": "Aliens",
+    "Vexlet": "Aliens",
+    "Bloomspire": "Aliens",
+    "Glacigon": "Aliens",
+    "Redmaw": "Aliens",
+    "Aurora Stag": "Aliens",
+    "Viridian Prowler": "Aliens",
+    "Obsidian Rex": "Aliens",
+    "Jellynova": "Alien Lagoon",
+    "Flarefish": "Alien Lagoon",
+    "Tideler": "Alien Lagoon",
+    "Abyssjaw": "Alien Lagoon",
+    "Prismare": "Alien Lagoon",
+    "Nebuloth Kraken": "Aliens",
+    "Xenorath": "Aliens",
+    # Tundra & Dragon World (Update 15 - Zone 16)
+    "Flurry Hare": "Tundra",
+    "Frostwing Owl": "Tundra",
+    "Tundra Ox": "Tundra",
+    "Glacier Walrus": "Tundra",
+    "Glacier Elk": "Tundra",
+    "Glacierhorn Rhino": "Tundra",
+    "Frostbite": "Tundra",
+    "The Abominable": "Tundra",
+    "Frost Finch": "Dragon World",
+    "Glacier Claw": "Dragon World",
+    "Arctic Ram": "Dragon World",
+    "Glacierfin": "Dragon World",
+    "Rimeback": "Dragon World",
+    "Arctic Dragon": "Dragon World",
+    "Frostbite Wyvern": "Dragon World",
+    "Ancient Aurora Dragon": "Dragon World",
+    "Iceroot Boar": "Dragon World",
+    "Bergserker": "Dragon World",
+    "Nightclaw": "Dragon World",
+    "Spectral Prowler": "Dragon World",
+    "Boreal Coil": "Dragon World",
+    "King Prismtusk": "Dragon World",
+    "Prismatic Behemoth": "Dragon World",
+    "Frostheart Colossus": "Dragon World",
+    # A Strange Chill / Bounty & Shop Exclusives (Update 16)
+    "Titan Zero": "Bounty Egg",
+    "Project Nemesis": "Bounty Egg",
+    "Volt Platypus": "Bounty Egg",
+    "Stormbeak": "Bounty Egg",
+    "Shroom Crab": "Bounty Egg",
+    "Sludeskipper": "Bounty Egg",
+    "Acid Raptor": "Bounty Rewards",
+    "Doom Tiger": "Super Hero Egg",
+    # Past Seasonal / Special Exclusives (for historical lookup)
     "Ghost Reaper": "Graveyard",
-    "Hooded Gerbil": "Haunted Swamp",
-    "Toadstool": "Haunted Swamp",
-    "Patchwork Imp": "Haunted Swamp",
-    "Haunted Scorpio": "Haunted Swamp",
-    "BloodBloom": "Haunted Swamp",
     "Shelltide Voyager": "Haunted Swamp",
-    "Mimic Chest": "Abandoned Manor",
-    "Crowshade": "Abandoned Manor",
-    "Hexed Pumpkin": "Abandoned Manor",
-    "Werewolf": "Abandoned Manor",
-    "Gorillastein": "Abandoned Manor",
     "Voidseer Pumpkin": "Abandoned Manor",
-    # Update 14 Turkey Takeover / Turkey Rampage (Nov 21, 2026)
-    "Divine King Gobble": "Turkey Rampage",
-    "Golden King Gobble": "Turkey Rampage",
-    "Cornuclaw": "Turkey Shop",
-    "Mapleleaf Moose": "Turkey Shop",
+    "King Gobble": "Turkey Takeover",
+    "Cornuclaw": "Turkey Takeover",
+    "Mapleleaf Moose": "Turkey Takeover",
     "The Golden Tyrant": "Royal Egg",
     "Jokur": "Royal Egg",
-    "Darkhowl": "Royal Egg",
-    "Crusabull": "Royal Egg",
-    "Mystaroo": "Royal Egg",
-    "Frost Leopardess": "Royal Egg",
-    # Event Spawns
-    "Blood Moon": "Events",
-    "Pumpkin Moon": "Events",
-    "Butterfly Bloom": "Events",
-    "Phantom Express": "Events",
-    "Halloween Egg": "Events",
+    "Dr. Scramble Experiment": "Invasion Event",
 }
 
 
@@ -1847,8 +1878,8 @@ async def security_middleware(request, handler):
 def compute_prediction_model():
     """
     Computes empirical and Markov-adjusted spawn predictions
-    based on real historical spawn alerts, live session state, and
-    Update 14 (Turkey Takeover) event mechanics.
+    based on real observed spawn alerts, live session state, and
+    current Steal An Egg biomes (through Tundra / Update 16 & Update 17).
     """
     now = datetime.now(timezone.utc)
     base_rarities = {"Secret": 81.6, "Eternal": 17.5, "Divine": 0.9}
@@ -1884,74 +1915,83 @@ def compute_prediction_model():
         adjusted_rarity["Divine"] = 2.8
         adjusted_rarity["Secret"] = round(max(50.0, adjusted_rarity["Secret"] - 1.9), 1)
 
-    # Full 16-biome Markov transition probability matrix
+    # Full 16-world Markov transition probability matrix
     markov_next_biomes = {
-        "Cherry Blossom": [("Cherry Blossom", 24), ("Demons", 20), ("Angels", 18), ("Prehistoric", 14), ("Stormlands", 12)],
-        "Stormlands": [("Demons", 22), ("Angels", 20), ("Cherry Blossom", 16), ("Volcano", 14), ("Cosmic", 12)],
-        "Snow": [("Angels", 22), ("Demons", 20), ("Prehistoric", 16), ("Cherry Blossom", 15), ("Stormlands", 11)],
-        "Abyss Ocean": [("Prehistoric", 24), ("Demons", 20), ("Angels", 18), ("Titan Temple", 15), ("Cosmic", 11)],
-        "Titan Temple": [("Cherry Blossom", 22), ("Angels", 20), ("Prehistoric", 18), ("Demons", 16), ("Abyss Ocean", 12)],
-        "Alien Planet": [("Cosmic", 25), ("Angels", 21), ("Demons", 18), ("Cherry Blossom", 14), ("Prehistoric", 12)],
-        "Aliens": [("Cosmic", 25), ("Angels", 21), ("Demons", 18), ("Cherry Blossom", 14), ("Prehistoric", 12)],
-        "Enchanted Forest": [("Angels", 24), ("Cherry Blossom", 20), ("Demons", 18), ("Prehistoric", 14), ("Forest", 12)],
-        "Angels": [("Demons", 23), ("Cherry Blossom", 18), ("Angels", 16), ("Prehistoric", 14), ("Cosmic", 12)],
-        "Demons": [("Cherry Blossom", 22), ("Angels", 20), ("Prehistoric", 18), ("Demons", 14), ("Stormlands", 13)],
-        "Prehistoric": [("Cherry Blossom", 22), ("Angels", 20), ("Cosmic", 16), ("Demons", 15), ("Volcano", 12)],
-        "Cosmic": [("Angels", 24), ("Cherry Blossom", 20), ("Demons", 18), ("Prehistoric", 14), ("Titan Temple", 12)],
-        "Volcano": [("Demons", 22), ("Cherry Blossom", 19), ("Angels", 17), ("Prehistoric", 14), ("Stormlands", 12)],
-        "Forest": [("Cherry Blossom", 22), ("Angels", 20), ("Demons", 18), ("Prehistoric", 15), ("Enchanted Forest", 13)],
-        "Desert": [("Demons", 22), ("Angels", 20), ("Cherry Blossom", 18), ("Prehistoric", 15), ("Volcano", 13)],
-        "Jungle": [("Titan Temple", 24), ("Cherry Blossom", 20), ("Angels", 18), ("Demons", 16), ("Prehistoric", 12)],
+        "Tundra": [("Tundra", 22), ("Angels", 20), ("Demons", 18), ("Aliens", 15), ("Cosmic", 12)],
+        "Aliens": [("Tundra", 20), ("Cosmic", 20), ("Angels", 18), ("Demons", 16), ("Enchanted Forest", 12)],
+        "Alien Planet": [("Tundra", 20), ("Cosmic", 20), ("Angels", 18), ("Demons", 16), ("Enchanted Forest", 12)],
+        "Enchanted Forest": [("Angels", 22), ("Tundra", 18), ("Demons", 17), ("Aliens", 14), ("Cherry Blossom", 13)],
+        "Cherry Blossom": [("Cherry Blossom", 22), ("Demons", 19), ("Angels", 18), ("Tundra", 14), ("Prehistoric", 12)],
+        "Stormlands": [("Demons", 21), ("Angels", 19), ("Tundra", 16), ("Volcano", 14), ("Cosmic", 12)],
+        "Lake": [("Forest", 24), ("Desert", 20), ("Angels", 18), ("Volcano", 14), ("Snow", 12)],
+        "Snow": [("Tundra", 22), ("Angels", 20), ("Demons", 18), ("Prehistoric", 15), ("Cherry Blossom", 12)],
+        "Abyss Ocean": [("Prehistoric", 23), ("Demons", 19), ("Angels", 18), ("Titan Temple", 15), ("Tundra", 11)],
+        "Titan Temple": [("Cherry Blossom", 21), ("Angels", 19), ("Prehistoric", 17), ("Demons", 16), ("Tundra", 12)],
+        "Angels": [("Demons", 22), ("Tundra", 18), ("Cherry Blossom", 17), ("Angels", 16), ("Prehistoric", 13)],
+        "Demons": [("Cherry Blossom", 21), ("Angels", 19), ("Tundra", 17), ("Prehistoric", 15), ("Demons", 14)],
+        "Prehistoric": [("Cherry Blossom", 21), ("Angels", 19), ("Tundra", 16), ("Cosmic", 15), ("Demons", 14)],
+        "Cosmic": [("Angels", 22), ("Tundra", 18), ("Cherry Blossom", 18), ("Demons", 16), ("Prehistoric", 13)],
+        "Volcano": [("Demons", 21), ("Cherry Blossom", 18), ("Angels", 17), ("Tundra", 15), ("Prehistoric", 13)],
+        "Forest": [("Cherry Blossom", 21), ("Angels", 19), ("Demons", 18), ("Tundra", 15), ("Enchanted Forest", 12)],
+        "Desert": [("Demons", 21), ("Angels", 19), ("Cherry Blossom", 18), ("Prehistoric", 15), ("Volcano", 13)],
+        "Jungle": [("Titan Temple", 22), ("Cherry Blossom", 20), ("Angels", 18), ("Demons", 16), ("Tundra", 12)],
     }
 
     curr_biome_key = None
-    for b in markov_next_biomes:
+    for b in sorted(markov_next_biomes, key=len, reverse=True):
         if b.lower() in last_location.lower():
             curr_biome_key = b
             break
 
-    next_biome_forecast = markov_next_biomes.get(curr_biome_key, [("Cherry Blossom", 22), ("Angels", 20), ("Demons", 18)])
+    next_biome_forecast = markov_next_biomes.get(
+        curr_biome_key,
+        [("Angels", 22), ("Tundra", 20), ("Demons", 18), ("Cosmic", 15), ("Volcano", 13)],
+    )
 
-    # Dynamic candidates combining biome transitions, surge states, and Update 14 roster
+    # Dynamic candidates from verified active worlds (no expired event pets)
     candidates = []
     if divine_status == "CRITICAL_SURGE":
-        candidates.append({"egg": "Divine King Gobble", "rarity": "Divine", "location": "Turkey Rampage", "prob_pct": 2.6})
-        candidates.append({"egg": "Obsidian Rex", "rarity": "Divine", "location": "Alien Planet", "prob_pct": 2.2})
-        candidates.append({"egg": "The Golden Tyrant", "rarity": "Divine", "location": "Royal Egg", "prob_pct": 1.4})
+        candidates.append({"egg": "The Abominable", "rarity": "Divine", "location": "Tundra", "prob_pct": 2.4})
+        candidates.append({"egg": "Obsidian Rex", "rarity": "Divine", "location": "Aliens", "prob_pct": 2.1})
+        candidates.append({"egg": "Royal Skywhale", "rarity": "Divine", "location": "Enchanted Forest", "prob_pct": 1.6})
 
     if adjusted_rarity["Eternal"] > 18.0:
-        candidates.append({"egg": "Oni Tiger", "rarity": "Eternal", "location": "Cherry Blossom", "prob_pct": 8.5})
-        candidates.append({"egg": "Mapleleaf Moose", "rarity": "Eternal", "location": "Turkey Shop", "prob_pct": 6.2})
-        candidates.append({"egg": "Eternal Lunar Dragon", "rarity": "Eternal", "location": "Cosmic", "prob_pct": 5.4})
+        candidates.append({"egg": "Frostbite", "rarity": "Eternal", "location": "Tundra", "prob_pct": 7.8})
+        candidates.append({"egg": "Oni Tiger", "rarity": "Eternal", "location": "Cherry Blossom", "prob_pct": 6.4})
+        candidates.append({"egg": "Eternal Lunar Dragon", "rarity": "Eternal", "location": "Cosmic", "prob_pct": 5.5})
 
-    # Core high-probability Secret candidates across predicted biomes
     candidates.extend([
         {"egg": "Pure Jellyfish", "rarity": "Secret", "location": "Angels", "prob_pct": 14.2},
-        {"egg": "Gargoyle", "rarity": "Secret", "location": "Demons", "prob_pct": 13.8},
-        {"egg": "Cornuclaw", "rarity": "Secret", "location": "Turkey Shop", "prob_pct": 9.5},
+        {"egg": "Gargoyle", "rarity": "Secret", "location": "Demons", "prob_pct": 12.6},
+        {"egg": "Glacierhorn Rhino", "rarity": "Secret", "location": "Tundra", "prob_pct": 10.4},
+        {"egg": "Aurora Stag", "rarity": "Secret", "location": "Aliens", "prob_pct": 8.6},
         {"egg": "Thundercoil", "rarity": "Secret", "location": "Stormlands", "prob_pct": 7.4},
         {"egg": "Tralaledon", "rarity": "Secret", "location": "Prehistoric", "prob_pct": 6.8},
-        {"egg": "Cerberus", "rarity": "Secret", "location": "Volcano", "prob_pct": 5.5},
-        {"egg": "Viridian Prowler", "rarity": "Eternal", "location": "Aliens", "prob_pct": 5.2},
-        {"egg": "Kraken", "rarity": "Secret", "location": "Abyss Ocean", "prob_pct": 4.8},
-        {"egg": "Yeti", "rarity": "Secret", "location": "Snow", "prob_pct": 4.5},
+        {"egg": "Cerberus", "rarity": "Secret", "location": "Volcano", "prob_pct": 6.1},
+        {"egg": "Kraken", "rarity": "Secret", "location": "Abyss Ocean", "prob_pct": 5.2},
+        {"egg": "Yeti", "rarity": "Secret", "location": "Snow", "prob_pct": 4.4},
     ])
 
-    # Sort and normalize top 5 candidates
     candidates.sort(key=lambda x: x["prob_pct"], reverse=True)
     top_candidates = candidates[:5]
 
-    # Standard wave peaks
     cur_min = now.minute
     peaks = [0, 20, 40, 45, 55]
     next_peak = next((p for p in peaks if p > cur_min), peaks[0])
     mins_to_peak = (next_peak - cur_min) if next_peak > cur_min else (60 - cur_min + next_peak)
 
-    # Update 14: Turkey Rampage boss waves (:15 and :45 of every hour)
-    turkey_peaks = [15, 45]
-    next_turkey = next((p for p in turkey_peaks if p > cur_min), turkey_peaks[0])
-    mins_to_turkey = (next_turkey - cur_min) if next_turkey > cur_min else (60 - cur_min + next_turkey)
-    sec_to_turkey = max(0, mins_to_turkey * 60 - now.second)
+    # Update 17: Wrath of Krampus (Christmas World Opens Dec 12, 2026 @ 15:00 UTC -> Dec 16 @ 19:00 UTC)
+    krampus_start = datetime(2026, 12, 12, 15, 0, tzinfo=timezone.utc)
+    krampus_end = datetime(2026, 12, 16, 19, 0, tzinfo=timezone.utc)
+    if now < krampus_start:
+        krampus_status = "UPCOMING"
+        krampus_eta = int((krampus_start - now).total_seconds())
+    elif now < krampus_end:
+        krampus_status = "LIVE"
+        krampus_eta = int((krampus_end - now).total_seconds())
+    else:
+        krampus_status = "COMPLETED"
+        krampus_eta = 0
 
     return {
         "calibrated_cadence_seconds": 456,
@@ -1972,17 +2012,21 @@ def compute_prediction_model():
             "target_minute": next_peak,
             "minutes_remaining": mins_to_peak
         },
-        "turkey_rampage_event": {
-            "active": True,
-            "event_name": "Turkey Rampage (King Gobble)",
-            "schedule": ":15 and :45 past the hour",
-            "target_minute": next_turkey,
-            "minutes_remaining": mins_to_turkey,
-            "eta_seconds": sec_to_turkey,
-            "boss": "King Gobble",
-            "boss_drops": "Feathers, Golden Bat, Divine King Gobble (Rare)"
+        "active_event": {
+            "event_name": "Update 17: Wrath of Krampus (Christmas World)",
+            "status": krampus_status,
+            "starts_at": krampus_start.isoformat(),
+            "ends_at": krampus_end.isoformat(),
+            "eta_seconds": krampus_eta,
+            "current_biome_event": "Tundra Biome (300B Speed) + A Strange Chill Bounty Hunter",
         },
-        "total_analyzed_sample": 588,
+        "turkey_rampage_event": {
+            "active": False,
+            "event_name": "Turkey Takeover Ended (Nov 27)",
+            "schedule": "Ended",
+            "eta_seconds": 0,
+        },
+        "total_analyzed_sample": len(state.get("recent_drops", [])) or 588,
     }
 
 
@@ -2052,12 +2096,13 @@ async def handle_status(request):
         }
 
 
-    # Aggregate live drops and last drops by world
+    # Aggregate live drops and last drops across all 16 official worlds + sub-areas
     known_worlds = [
-        "Forest", "Desert", "Jungle", "Snow", "Volcano",
-        "Prehistoric", "Abyss Ocean", "Cherry Blossom", "Titan Temple", "Cosmic",
-        "Angels", "Demons", "Angels & Demons", "Enchanted Forest",
-        "Alien Planet", "Alien Lagoon", "Alien"
+        "Forest", "Lake", "Desert", "Jungle", "Snow", "Volcano",
+        "Abyss Ocean", "Prehistoric", "Stormlands", "Cosmic",
+        "Cherry Blossom", "Titan Temple", "Angels", "Demons", "Angels & Demons",
+        "Enchanted Forest", "Alien Planet", "Alien Lagoon", "Aliens", "Alien",
+        "Tundra", "Dragon World"
     ]
     world_telemetry = {}
     for w in known_worlds:

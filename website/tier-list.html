@@ -341,7 +341,7 @@
     <section class="space-y-3 border-b-2 border-black pb-6">
         <div class="inline-flex items-center gap-2 bg-[#181d2c] border border-black px-3 py-1 text-xs font-mono font-bold text-[#00f0ff] shadow-[2px_2px_0px_#000]">
             <span class="w-2 h-2 rounded-full bg-[#00f0ff] animate-ping"></span>
-            <span>EGGSTOCK VERIFIED • 163 PETS DATABASE</span>
+            <span>VERIFIED DEC 2026 ROSTER • 16 WORLDS + DRAGON WORLD + BOUNTY META</span>
         </div>
 
         <h1 class="font-display font-black text-3xl sm:text-5xl uppercase text-white tracking-tight leading-tight">
@@ -350,7 +350,7 @@
         </h1>
 
         <p class="text-xs sm:text-sm text-slate-300 max-w-2xl font-mono leading-relaxed">
-            Every Divine, Monster, Eternal, and Secret pet ranked by base income ($/sec), rarity odds, and trading value. Powered exclusively by EggStock's verified 163-pet database and real-time game client analytics.
+            Every top Divine, Eternal, and Secret pet ranked by verified base income ($/sec) — including Update 15 Tundra &amp; Dragon World (Prismatic Behemoth $40B/s, The Abominable $20B/s, Frostbite $5B/s), Update 16 Bounty Egg (Titan Zero $20B/s) &amp; Doom Tiger ($45B/s).
         </p>
     </section>
 
@@ -441,29 +441,31 @@
     <section class="space-y-3">
         <!-- Top Row: Tier Buttons & Search/Sort -->
         <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
-            <!-- Tier Filter Pills -->
+                        <!-- Tier Filter Pills -->
             <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0" id="tier-filter-buttons">
                 <button class="tier-filter-btn active bg-[#00f0ff] text-black font-display font-black text-xs uppercase px-3 py-1.5 neo-card-sm shrink-0 flex items-center gap-1 cursor-pointer" data-tier="all">
                     <span>All Tiers</span>
-                    <span class="bg-black text-[#00f0ff] text-[9px] px-1 py-0.2 rounded font-mono">45</span>
+                    <span class="bg-black text-[#00f0ff] text-[9px] px-1 py-0.2 rounded font-mono">74</span>
                 </button>
                 <button class="tier-filter-btn bg-[#181d2c] hover:bg-[#23293d] text-[#00f0ff] font-bold text-xs uppercase px-3 py-1.5 neo-card-sm shrink-0 flex items-center gap-1 cursor-pointer" data-tier="s_plus">
                     <span>S+ ($2B+)</span>
-                    <span class="bg-black/60 text-[#00f0ff] text-[9px] px-1 py-0.2 rounded font-mono">10</span>
+                    <span class="bg-black/60 text-[#00f0ff] text-[9px] px-1 py-0.2 rounded font-mono">39</span>
                 </button>
                 <button class="tier-filter-btn bg-[#181d2c] hover:bg-[#23293d] text-[#ff00ff] font-bold text-xs uppercase px-3 py-1.5 neo-card-sm shrink-0 flex items-center gap-1 cursor-pointer" data-tier="s">
                     <span>S ($880M-$1.8B)</span>
-                    <span class="bg-black/60 text-[#ff00ff] text-[9px] px-1 py-0.2 rounded font-mono">9</span>
+                    <span class="bg-black/60 text-[#ff00ff] text-[9px] px-1 py-0.2 rounded font-mono">12</span>
                 </button>
                 <button class="tier-filter-btn bg-[#181d2c] hover:bg-[#23293d] text-[#4edea3] font-bold text-xs uppercase px-3 py-1.5 neo-card-sm shrink-0 flex items-center gap-1 cursor-pointer" data-tier="a">
-                    <span>A ($180M-$825M)</span>
-                    <span class="bg-black/60 text-[#4edea3] text-[9px] px-1 py-0.2 rounded font-mono">12</span>
+                    <span>A ($250M-$825M)</span>
+                    <span class="bg-black/60 text-[#4edea3] text-[9px] px-1 py-0.2 rounded font-mono">11</span>
                 </button>
                 <button class="tier-filter-btn bg-[#181d2c] hover:bg-[#23293d] text-[#fbff00] font-bold text-xs uppercase px-3 py-1.5 neo-card-sm shrink-0 flex items-center gap-1 cursor-pointer" data-tier="b">
-                    <span>B &amp; C (<$225M)</span>
-                    <span class="bg-black/60 text-[#fbff00] text-[9px] px-1 py-0.2 rounded font-mono">14</span>
+                    <span>B &amp; C (&le;$225M)</span>
+                    <span class="bg-black/60 text-[#fbff00] text-[9px] px-1 py-0.2 rounded font-mono">12</span>
                 </button>
             </div>
+
+
 
             <!-- Controls: Sort & Search -->
             <div class="flex items-center gap-2 shrink-0">
@@ -486,253 +488,613 @@
             </div>
         </div>
 
-        <!-- Second Row: Rarity Filter Chips -->
+                <!-- Second Row: Rarity Filter Chips -->
         <div class="flex items-center gap-1.5 overflow-x-auto text-[11px] font-mono" id="rarity-filter-chips">
             <span class="text-slate-400 text-xs font-bold uppercase shrink-0 mr-1 flex items-center gap-1">
                 <span class="material-symbols-outlined text-[14px]">filter_alt</span> Rarity:
             </span>
             <button class="rarity-chip active bg-slate-700 text-white font-bold px-2.5 py-0.5 rounded border border-black shrink-0 cursor-pointer" data-rarity="all">All</button>
             <button class="rarity-chip hover:bg-[#181d2c] text-[#00f0ff] font-bold px-2.5 py-0.5 rounded border border-slate-800 shrink-0 cursor-pointer" data-rarity="Divine">Divine</button>
-            <button class="rarity-chip hover:bg-[#181d2c] text-[#00f0ff] font-bold px-2.5 py-0.5 rounded border border-slate-800 shrink-0 cursor-pointer" data-rarity="Monster">Monster</button>
             <button class="rarity-chip hover:bg-[#181d2c] text-[#4edea3] font-bold px-2.5 py-0.5 rounded border border-slate-800 shrink-0 cursor-pointer" data-rarity="Eternal">Eternal</button>
             <button class="rarity-chip hover:bg-[#181d2c] text-[#fbabff] font-bold px-2.5 py-0.5 rounded border border-slate-800 shrink-0 cursor-pointer" data-rarity="Secret">Secret</button>
-            <button class="rarity-chip hover:bg-[#181d2c] text-[#fbff00] font-bold px-2.5 py-0.5 rounded border border-slate-800 shrink-0 cursor-pointer" data-rarity="Event">Event</button>
         </div>
+
     </section>
 
     <!-- PET TIERS ROSTER -->
-    <section class="space-y-6" id="roster-container">
+        <section class="space-y-6" id="roster-container">
 
-        <!-- S+ TIER: CELESTIAL -->
+        <!-- S+ TIER -->
         <div class="tier-group space-y-3" data-tier-group="s_plus">
             <div class="flex items-center justify-between border-b-2 border-[#00f0ff] pb-1.5">
                 <div class="flex items-center gap-2">
                     <span class="bg-[#00f0ff] text-black font-display font-black text-xs px-2.5 py-0.5 border border-black shadow-[2px_2px_0px_#000]">S+ TIER</span>
-                    <span class="font-display font-black text-sm uppercase text-white tracking-wider">Celestial &amp; Apex Monsters &bull; $2.0B/s to $10.0B/s</span>
+                    <span class="font-display font-black text-sm uppercase text-white tracking-wider">Endgame Apex &amp; Update 15/16 Meta &bull; $2.0B/s to $45.0B/s</span>
                 </div>
-                <span class="text-xs font-mono text-[#00f0ff] font-bold">10 Pets</span>
+                <span class="text-xs font-mono text-[#00f0ff] font-bold">39 Pets</span>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 tier-card-container">
-                <!-- Ghost Reaper (Graveyard) -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Ghost Reaper" data-biome="Graveyard" data-tier="s_plus" data-rarity="Secret" data-income="4200000000">
-                    <img src="/images/eggs/kraken.png" alt="Ghost Reaper" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Doom Tiger" data-biome="Super Hero Egg (Update 16)" data-tier="s_plus" data-rarity="Divine" data-income="45000000000">
+                    <img src="/images/pets/doom_tiger.png" onerror="this.onerror=null;this.src='/images/eggs/doom_tiger.png'" alt="Doom Tiger" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
-                            <span class="font-display font-black text-base uppercase text-white">Ghost Reaper</span>
-                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$4.2B/s</span>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Doom Tiger</span>
+                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$45.0B/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#fbabff] font-bold">Secret &bull; Graveyard (Halloween Event)</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">The premier Halloween Event apex secret. Drops in the Graveyard biome with massive trading demand.</p>
+                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Super Hero Egg (Update 16)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Top-ranked Divine DPS pet from the Super Hero Egg (Update 16 meta). Reaches $45B/s on endgame leaderboard builds.</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Graveyard Biome • High Multiplier</span>
+                            <span>0.5% Super Hero Hatch</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
                 </div>
-                <!-- Royal Skywhale (Enchanted Forest) -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Royal Skywhale" data-biome="Enchanted Forest" data-tier="s_plus" data-rarity="Divine" data-income="4500000000">
-                    <img src="/images/eggs/kraken.png" alt="Royal Skywhale" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Prismatic Behemoth" data-biome="Dragon World • Tundra (Update 15)" data-tier="s_plus" data-rarity="Divine" data-income="40000000000">
+                    <img src="/images/pets/prismatic_behemoth.png" onerror="this.onerror=null;this.src='/images/eggs/prismatic_behemoth.png'" alt="Prismatic Behemoth" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
-                            <span class="font-display font-black text-base uppercase text-white">Royal Skywhale</span>
-                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$4.5B/s</span>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Prismatic Behemoth</span>
+                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$40.0B/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Enchanted Forest (50B Speed)</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Apex Divine pet from Update 7 Enchanted Forest requiring 50B Speed to access.</p>
+                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Dragon World • Tundra (Update 15)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Ultimate Frozen Awakening fusion from Tundra Dragon World. Commands massive $40B/s base income.</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>50B Speed Req • Update 7</span>
+                            <span>Tundra Fusion Apex</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
                 </div>
-                <!-- Voidseer Pumpkin (Abandoned Manor) -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Voidseer Pumpkin" data-biome="Abandoned Manor" data-tier="s_plus" data-rarity="Secret" data-income="3800000000">
-                    <img src="/images/eggs/kraken.png" alt="Voidseer Pumpkin" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Ancient Aurora Dragon" data-biome="Dragon World • Aurora Egg (Update 15)" data-tier="s_plus" data-rarity="Divine" data-income="35000000000">
+                    <img src="/images/pets/ancient_aurora_dragon.png" onerror="this.onerror=null;this.src='/images/eggs/ancient_aurora_dragon.png'" alt="Ancient Aurora Dragon" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Ancient Aurora Dragon</span>
+                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$35.0B/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Dragon World • Aurora Egg (Update 15)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Top hatchable Dragon World Divine pet from the Aurora Egg hidden inside Tundra&#x27;s secret dragon cave.</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>300B Tundra Cave</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="King Prismtusk" data-biome="Dragon World • Tundra (Update 15)" data-tier="s_plus" data-rarity="Divine" data-income="30000000000">
+                    <img src="/images/pets/king_prismtusk.png" onerror="this.onerror=null;this.src='/images/eggs/king_prismtusk.png'" alt="King Prismtusk" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">King Prismtusk</span>
+                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$30.0B/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Dragon World • Tundra (Update 15)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Colossal crystal-tusked Divine dragon from the Tundra Dragon World rotation.</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>300B Speed Cave</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Xenorath" data-biome="Aliens (Zone 15 • Relic Fusion)" data-tier="s_plus" data-rarity="Divine" data-income="25000000000">
+                    <img src="/images/pets/xenorath.png" onerror="this.onerror=null;this.src='/images/eggs/xenorath.png'" alt="Xenorath" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Xenorath</span>
+                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$25.0B/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Aliens (Zone 15 • Relic Fusion)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Apex Alien Planet Divine pet forged by collecting Lagoon Relics and fusing Obsidian Rex + Nebuloth Kraken.</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>Alien Planet Endgame</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Nightclaw" data-biome="Dragon World • Black Ice (Update 15)" data-tier="s_plus" data-rarity="Divine" data-income="25000000000">
+                    <img src="/images/pets/nightclaw.png" onerror="this.onerror=null;this.src='/images/eggs/nightclaw.png'" alt="Nightclaw" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Nightclaw</span>
+                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$25.0B/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Dragon World • Black Ice (Update 15)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Shadow-ice Divine predator unlocked from Dragon World fragments inside Tundra.</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>Dragon Fragment Egg</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="The Golden Tyrant" data-biome="Royal Egg (Limited Shop)" data-tier="s_plus" data-rarity="Divine" data-income="25000000000">
+                    <img src="/images/pets/the_golden_tyrant.png" onerror="this.onerror=null;this.src='/images/eggs/the_golden_tyrant.png'" alt="The Golden Tyrant" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">The Golden Tyrant</span>
+                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$25.0B/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Royal Egg (Limited Shop)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Gilded Divine powerhouse from the limited Royal Egg banner yielding $25B/s base passive income.</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>0.5% Royal Hatch</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="The Abominable" data-biome="Tundra (Zone 16 • 300B Speed)" data-tier="s_plus" data-rarity="Divine" data-income="20000000000">
+                    <img src="/images/pets/the_abominable.png" onerror="this.onerror=null;this.src='/images/eggs/the_abominable.png'" alt="The Abominable" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">The Abominable</span>
+                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$20.0B/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Tundra (Zone 16 • 300B Speed)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Flagship Divine pet of the Tundra biome (300B Speed). Massive cold-region income anchor.</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>Tundra Nest Divine</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Titan Zero" data-biome="Bounty Egg (Update 16)" data-tier="s_plus" data-rarity="Divine" data-income="20000000000">
+                    <img src="/images/pets/titan_zero.png" onerror="this.onerror=null;this.src='/images/eggs/titan_zero.png'" alt="Titan Zero" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Titan Zero</span>
+                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$20.0B/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Bounty Egg (Update 16)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Update 16 (A Strange Chill) cybernetic Divine from Gunner&#x27;s Bounty Egg unlocked via Snowstorm bunker raids.</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>0.1% Bounty Drop</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Prismare" data-biome="Alien Lagoon (Zone 15)" data-tier="s_plus" data-rarity="Divine" data-income="20000000000">
+                    <img src="/images/pets/prismare.png" onerror="this.onerror=null;this.src='/images/eggs/prismare.png'" alt="Prismare" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Prismare</span>
+                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$20.0B/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Alien Lagoon (Zone 15)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Endgame Divine leviathan from Flooded Alien Lagoon nests and Tidal Surge waves.</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>Flooded Alien Surge</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Spirit World Guardian" data-biome="Enchanted Forest Event" data-tier="s_plus" data-rarity="Divine" data-income="15000000000">
+                    <img src="/images/pets/spirit_world_guardian.png" onerror="this.onerror=null;this.src='/images/eggs/spirit_world_guardian.png'" alt="Spirit World Guardian" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Spirit World Guardian</span>
+                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$15.0B/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Enchanted Forest Event</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Transcendent spirit Divine tied to Enchanted Forest seasonal boss drops.</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>Event Divine Boss</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Sapphire Leviathan" data-biome="Crystal Egg (Limited)" data-tier="s_plus" data-rarity="Divine" data-income="15000000000">
+                    <img src="/images/pets/sapphire_leviathan.png" onerror="this.onerror=null;this.src='/images/eggs/sapphire_leviathan.png'" alt="Sapphire Leviathan" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Sapphire Leviathan</span>
+                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$15.0B/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Crystal Egg (Limited)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Gemstone Divine ocean titan from the Crystal Egg shop rotation.</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>0.5% Crystal Hatch</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Voidseer Pumpkin" data-biome="Abandoned Manor (Halloween)" data-tier="s_plus" data-rarity="Divine" data-income="14000000000">
+                    <img src="/images/pets/voidseer_pumpkin.png" onerror="this.onerror=null;this.src='/images/eggs/voidseer_pumpkin.png'" alt="Voidseer Pumpkin" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
                             <span class="font-display font-black text-base uppercase text-white">Voidseer Pumpkin</span>
-                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$3.8B/s</span>
+                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$14.0B/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#fbabff] font-bold">Secret &bull; Abandoned Manor (Halloween)</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Secret pumpkin pet spawned in Abandoned Manor during Halloween boss and wave surges.</p>
+                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Abandoned Manor (Halloween)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Top-tier Halloween Dimension Divine from Abandoned Manor (requires Dark Matter / Abyssal synergy for max flex).</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Abandoned Manor • Event Drop</span>
+                            <span>Limited Divine Event</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
                 </div>
-                <!-- Shelltide Voyager (Haunted Swamp) -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Shelltide Voyager" data-biome="Haunted Swamp" data-tier="s_plus" data-rarity="Divine" data-income="3500000000">
-                    <img src="/images/eggs/kraken.png" alt="Shelltide Voyager" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="King Gobble" data-biome="Turkey Takeover (Event Boss)" data-tier="s_plus" data-rarity="Divine" data-income="13500000000">
+                    <img src="/images/pets/king_gobble.png" onerror="this.onerror=null;this.src='/images/eggs/king_gobble.png'" alt="King Gobble" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
-                            <span class="font-display font-black text-base uppercase text-white">Shelltide Voyager</span>
-                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$3.5B/s</span>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">King Gobble</span>
+                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$13.5B/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Haunted Swamp (Halloween)</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Elite Divine entity inhabiting the murky waters of Haunted Swamp.</p>
+                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Turkey Takeover (Event Boss)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Exclusive Divine boss reward from the November Turkey Rampage event against King Gobble.</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Haunted Swamp • Divine Rarity</span>
+                            <span>Seasonal Boss Drop</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
                 </div>
-                <!-- Aetheron -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Aetheron" data-biome="Angels & Demons (Zone 11)" data-tier="s_plus" data-rarity="Divine" data-income="6900000000">
-                    <img src="/images/eggs/kraken.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="Aetheron" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Obsidian Rex" data-biome="Aliens (Zone 15 • 150B Speed)" data-tier="s_plus" data-rarity="Divine" data-income="12500000000">
+                    <img src="/images/pets/obsidian_rex.png" onerror="this.onerror=null;this.src='/images/eggs/obsidian_rex.png'" alt="Obsidian Rex" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Obsidian Rex</span>
+                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$12.5B/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Aliens (Zone 15 • 150B Speed)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Guarding apex Divine of Alien Planet (Zone 15). Drops from Alien nests at 150B+ Speed.</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>150B Speed Req</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Cursed Monarch" data-biome="Halloween Shop / Fusion" data-tier="s_plus" data-rarity="Divine" data-income="12500000000">
+                    <img src="/images/pets/cursed_monarch.png" onerror="this.onerror=null;this.src='/images/eggs/cursed_monarch.png'" alt="Cursed Monarch" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Cursed Monarch</span>
+                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$12.5B/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Halloween Shop / Fusion</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Crowned Halloween Dimension Divine tied to limited Pumpkin / Bones event rewards.</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>Limited Divine</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Nebuloth Kraken" data-biome="Aliens (Zone 15 • 150B Speed)" data-tier="s_plus" data-rarity="Divine" data-income="8500000000">
+                    <img src="/images/pets/nebuloth_kraken.png" onerror="this.onerror=null;this.src='/images/eggs/nebuloth_kraken.png'" alt="Nebuloth Kraken" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Nebuloth Kraken</span>
+                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$8.5B/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Aliens (Zone 15 • 150B Speed)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Extraterrestrial Kraken Divine native to Alien Planet and required ingredient for Xenorath.</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>Required for Xenorath</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Headless Horseman" data-biome="Halloween Dimension Boss" data-tier="s_plus" data-rarity="Divine" data-income="8500000000">
+                    <img src="/images/pets/headless_horseman.png" onerror="this.onerror=null;this.src='/images/eggs/headless_horseman.png'" alt="Headless Horseman" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Headless Horseman</span>
+                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$8.5B/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Halloween Dimension Boss</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Limited-time Halloween boss Divine drop with high collector demand.</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>Event Raid Divine</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Royal Skywhale" data-biome="Enchanted Forest (Zone 14 • 50B Speed)" data-tier="s_plus" data-rarity="Divine" data-income="8000000000">
+                    <img src="/images/pets/royal_skywhale.png" onerror="this.onerror=null;this.src='/images/eggs/royal_skywhale.png'" alt="Royal Skywhale" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Royal Skywhale</span>
+                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$8.0B/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Enchanted Forest (Zone 14 • 50B Speed)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Majestic floating Divine whale guarding the Enchanted Forest realm at $8B/s base income.</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>50B Speed Req</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Frostbite Wyvern" data-biome="Dragon World • Tundra (Update 15)" data-tier="s_plus" data-rarity="Eternal" data-income="8000000000">
+                    <img src="/images/pets/frostbite_wyvern.png" onerror="this.onerror=null;this.src='/images/eggs/frostbite_wyvern.png'" alt="Frostbite Wyvern" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Frostbite Wyvern</span>
+                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$8.0B/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Dragon World • Tundra (Update 15)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Highest-earning Eternal Wyvern hatched from Frozen Awakening Dragon World eggs.</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>300B Tundra Cave</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Boreal Coil" data-biome="Dragon World • Tundra (Update 15)" data-tier="s_plus" data-rarity="Eternal" data-income="7500000000">
+                    <img src="/images/pets/boreal_coil.png" onerror="this.onerror=null;this.src='/images/eggs/boreal_coil.png'" alt="Boreal Coil" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Boreal Coil</span>
+                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$7.5B/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Dragon World • Tundra (Update 15)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Glacial coiled serpent Eternal from Tundra&#x27;s hidden Dragon World cave.</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>300B Tundra Cave</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Aetheron" data-biome="Angels &amp; Demons (Zone 13 Shrine)" data-tier="s_plus" data-rarity="Divine" data-income="6900000000">
+                    <img src="/images/pets/aetheron.png" onerror="this.onerror=null;this.src='/images/eggs/aetheron.png'" alt="Aetheron" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
                             <span class="font-display font-black text-base uppercase text-white">Aetheron</span>
-                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$6.9B/s</span>
+                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$6.9B/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Angels & Demons (Zone 11)</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">The undisputed #1 highest-earning pet in Steal An Egg. Rare Divine egg nest in Angels & Demons requiring 20B Speed.</p>
+                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Angels &amp; Demons (Zone 13 Shrine)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Iconic Secret Waterfall Fusion Shrine Divine forged from ArchAngel + World Burner at 20B Speed.</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Zone 11 Nest • 20B Speed Req</span>
+                            <span>ArchAngel + World Burner</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
                 </div>
-                <!-- Luminous Cthulhu -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Luminous Cthulhu" data-biome="Luminous Reroll Egg" data-tier="s_plus" data-rarity="Divine" data-income="6500000000">
-                    <img src="/images/eggs/kraken.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="Luminous Cthulhu" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Luminous Cthulhu" data-biome="Luminous Reroll Egg (1%)" data-tier="s_plus" data-rarity="Divine" data-income="6500000000">
+                    <img src="/images/pets/luminous_cthulhu.png" onerror="this.onerror=null;this.src='/images/eggs/luminous_cthulhu.png'" alt="Luminous Cthulhu" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
                             <span class="font-display font-black text-base uppercase text-white">Luminous Cthulhu</span>
-                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$6.5B/s</span>
+                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$6.5B/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Luminous Reroll Egg</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Supreme glowing cosmic leviathan variant with unmatched trading liquidity and multiplier.</p>
+                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Luminous Reroll Egg (1%)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Ultra-rare 1% Luminous Reroll variant of Cthulhu with colossal trading multiplier.</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Luminous Banner • Top Tier Aura</span>
+                            <span>1% Luminous Variant</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
                 </div>
-                <!-- ArchAngel -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="ArchAngel" data-biome="Angels & Demons (Zone 11)" data-tier="s_plus" data-rarity="Divine" data-income="5000000000">
-                    <img src="/images/eggs/archangel.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="ArchAngel" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Arctic Dragon" data-biome="Dragon World • Arctic Egg" data-tier="s_plus" data-rarity="Eternal" data-income="5500000000">
+                    <img src="/images/pets/arctic_dragon.png" onerror="this.onerror=null;this.src='/images/eggs/arctic_dragon.png'" alt="Arctic Dragon" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Arctic Dragon</span>
+                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$5.5B/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Dragon World • Arctic Egg</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Crisp polar Eternal dragon obtained via Arctic Egg fragments in Dragon World.</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>Update 15 Eternal</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Frostbite" data-biome="Tundra (Zone 16 • 300B Speed)" data-tier="s_plus" data-rarity="Eternal" data-income="5000000000">
+                    <img src="/images/pets/frostbite.png" onerror="this.onerror=null;this.src='/images/eggs/frostbite.png'" alt="Frostbite" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Frostbite</span>
+                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$5.0B/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Tundra (Zone 16 • 300B Speed)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Live-tracked Tundra biome Eternal spawn ($5B/s base). Core Tundra nest prize alongside Glacierhorn Rhino.</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>300B Speed Nest</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="ArchAngel" data-biome="Angels &amp; Demons (Zone 13 • 20B Speed)" data-tier="s_plus" data-rarity="Divine" data-income="5000000000">
+                    <img src="/images/pets/archangel.png" onerror="this.onerror=null;this.src='/images/eggs/archangel.png'" alt="ArchAngel" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
                             <span class="font-display font-black text-base uppercase text-white">ArchAngel</span>
-                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$5.0B/s</span>
+                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$5.0B/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Angels & Demons (Zone 11)</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Supreme holy egg drop in the Angels rotation. Colossal base income rate for end-game players.</p>
+                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Angels &amp; Demons (Zone 13 • 20B Speed)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Light Divine guardian of Angels rotation. Required fusion half for Aetheron.</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Angels Rotation • 20B Speed Req</span>
+                            <span>Needed for Aetheron</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
                 </div>
-                <!-- World Burner -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="World Burner" data-biome="Angels & Demons (Zone 11)" data-tier="s_plus" data-rarity="Divine" data-income="5000000000">
-                    <img src="/images/eggs/world_burner.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="World Burner" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="World Burner" data-biome="Angels &amp; Demons (Zone 13 • 20B Speed)" data-tier="s_plus" data-rarity="Divine" data-income="5000000000">
+                    <img src="/images/pets/world_burner.png" onerror="this.onerror=null;this.src='/images/eggs/world_burner.png'" alt="World Burner" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
                             <span class="font-display font-black text-base uppercase text-white">World Burner</span>
-                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$5.0B/s</span>
+                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$5.0B/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Angels & Demons (Zone 11)</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Supreme apocalyptic egg drop in the Demons rotation. Dark cosmic flames with enormous cash yield.</p>
+                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Angels &amp; Demons (Zone 13 • 20B Speed)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Dark Divine guardian of Demons rotation. Combines with ArchAngel at the Shrine.</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Demons Rotation • 20B Speed Req</span>
+                            <span>Needed for Aetheron</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
                 </div>
-                <!-- Mecha Dreadscale -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Mecha Dreadscale" data-biome="Mecha Egg" data-tier="s_plus" data-rarity="Monster" data-income="4000000000">
-                    <img src="/images/eggs/kraken.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="Mecha Dreadscale" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Stormlord Titan" data-biome="Stormlands (Zone 9 • Skyfall)" data-tier="s_plus" data-rarity="Eternal" data-income="5000000000">
+                    <img src="/images/pets/stormlord_titan.png" onerror="this.onerror=null;this.src='/images/eggs/stormlord_titan.png'" alt="Stormlord Titan" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Stormlord Titan</span>
+                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$5.0B/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Stormlands (Zone 9 • Skyfall)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Electric colossus Eternal of Stormlands ($5B/s). Core Stormlands apex alongside Tempest Bull.</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>150M Speed Biome</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Abyssjaw" data-biome="Alien Lagoon (Zone 15)" data-tier="s_plus" data-rarity="Eternal" data-income="5000000000">
+                    <img src="/images/pets/abyssjaw.png" onerror="this.onerror=null;this.src='/images/eggs/abyssjaw.png'" alt="Abyssjaw" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Abyssjaw</span>
+                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$5.0B/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Alien Lagoon (Zone 15)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Bioluminescent Eternal predator lurking in Flooded Alien Lagoon nests.</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>Tidal Surge Eternal</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Mecha Dreadscale" data-biome="Mecha Egg (1% Reroll)" data-tier="s_plus" data-rarity="Divine" data-income="4000000000">
+                    <img src="/images/pets/mecha_dreadscale.png" onerror="this.onerror=null;this.src='/images/eggs/mecha_dreadscale.png'" alt="Mecha Dreadscale" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
                             <span class="font-display font-black text-base uppercase text-white">Mecha Dreadscale</span>
-                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$4.0B/s</span>
+                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$4.0B/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Monster &bull; Mecha Egg</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Apex cybernetic monster with terrifying base income. Rarest hatch in the Mecha Egg.</p>
+                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Mecha Egg (1% Reroll)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Cybernetic Divine upgrade of Dreadscale from the Mecha Egg banner.</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Mecha Biome • Monster Tier</span>
+                            <span>1% Mecha Variant</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
                 </div>
-                <!-- Shattered Colossus -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Shattered Colossus" data-biome="Rift" data-tier="s_plus" data-rarity="Divine" data-income="3500000000">
-                    <img src="/images/eggs/kraken.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="Shattered Colossus" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Shattered Colossus" data-biome="Rift Event (Shattered Rift)" data-tier="s_plus" data-rarity="Divine" data-income="3500000000">
+                    <img src="/images/pets/shattered_colossus.png" onerror="this.onerror=null;this.src='/images/eggs/shattered_colossus.png'" alt="Shattered Colossus" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
                             <span class="font-display font-black text-base uppercase text-white">Shattered Colossus</span>
-                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$3.5B/s</span>
+                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$3.5B/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Rift</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">The ancient rift titan that commands massive passive income per tick.</p>
+                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Rift Event (Shattered Rift)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Apex Divine titan of the Shattered Rift event portal.</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Rift Dimension • Divine Tier</span>
+                            <span>0.5% Rift Hatch</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
                 </div>
-                <!-- Nightflame -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Nightflame" data-biome="Titan Temple / Volcano" data-tier="s_plus" data-rarity="Divine" data-income="3000000000">
-                    <img src="/images/eggs/nightflame.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="Nightflame" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Nightflame" data-biome="Titan Temple (Zone 12 • 7B Speed)" data-tier="s_plus" data-rarity="Divine" data-income="3000000000">
+                    <img src="/images/pets/nightflame.png" onerror="this.onerror=null;this.src='/images/eggs/nightflame.png'" alt="Nightflame" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
                             <span class="font-display font-black text-base uppercase text-white">Nightflame</span>
-                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$3.0B/s</span>
+                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$3.0B/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Titan Temple / Volcano</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Highest earning natural world spawn egg. Spawns with brilliant celestial flame aura.</p>
+                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Titan Temple (Zone 12 • 7B Speed)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Classic inferno Divine ($3B/s) prized for early-billion speed progression.</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Hatch Odds: 0.004% (1 in 25k)</span>
+                            <span>7B Speed Req</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
                 </div>
-                <!-- Cthulhu -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Cthulhu" data-biome="Luminous Egg" data-tier="s_plus" data-rarity="Divine" data-income="3000000000">
-                    <img src="/images/eggs/kraken.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="Cthulhu" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Cthulhu" data-biome="Luminous Egg (0.5%)" data-tier="s_plus" data-rarity="Divine" data-income="3000000000">
+                    <img src="/images/pets/cthulhu.png" onerror="this.onerror=null;this.src='/images/eggs/cthulhu.png'" alt="Cthulhu" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
                             <span class="font-display font-black text-base uppercase text-white">Cthulhu</span>
-                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$3.0B/s</span>
+                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$3.0B/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Luminous Egg</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Standard non-reroll Cthulhu drop with deep-sea abyss income multiplier.</p>
+                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Luminous Egg (0.5%)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Standard Divine eldritch hatch from the Luminous Egg.</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Luminous Egg • Deep Abyss Multiplier</span>
+                            <span>0.5% Luminous Hatch</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
                 </div>
-                <!-- Luminous Terra Snapper -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Luminous Terra Snapper" data-biome="Luminous Reroll Egg" data-tier="s_plus" data-rarity="Eternal" data-income="250000000">
-                    <img src="/images/eggs/kraken.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="Luminous Terra Snapper" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Viridian Prowler" data-biome="Aliens (Zone 15 • 150B Speed)" data-tier="s_plus" data-rarity="Eternal" data-income="3000000000">
+                    <img src="/images/pets/viridian_prowler.png" onerror="this.onerror=null;this.src='/images/eggs/viridian_prowler.png'" alt="Viridian Prowler" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Viridian Prowler</span>
+                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$3.0B/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Aliens (Zone 15 • 150B Speed)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Neon-green Alien Planet Eternal stalker regularly tracked on EggStock.</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>Live Radar Spawn</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Spectral Prowler" data-biome="Dragon World • Tundra (Update 15)" data-tier="s_plus" data-rarity="Secret" data-income="3000000000">
+                    <img src="/images/pets/spectral_prowler.png" onerror="this.onerror=null;this.src='/images/eggs/spectral_prowler.png'" alt="Spectral Prowler" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Spectral Prowler</span>
+                            <span class="bg-[#fbabff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$3.0B/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#fbabff] font-bold">Secret &bull; Dragon World • Tundra (Update 15)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Highest-earning Secret pet in the Dragon World winter table ($3B/s base).</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>Top Secret Tier</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Tideler" data-biome="Alien Lagoon (Zone 15)" data-tier="s_plus" data-rarity="Secret" data-income="2800000000">
+                    <img src="/images/pets/tideler.png" onerror="this.onerror=null;this.src='/images/eggs/tideler.png'" alt="Tideler" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Tideler</span>
+                            <span class="bg-[#fbabff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$2.8B/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#fbabff] font-bold">Secret &bull; Alien Lagoon (Zone 15)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Deep-sea Secret drop from the Flooded Alien Planet &amp; Tidal Surge rotation.</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>Flooded Alien Secret</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Luminous Terra Snapper" data-biome="Luminous Reroll Egg (1%)" data-tier="s_plus" data-rarity="Eternal" data-income="2500000000">
+                    <img src="/images/pets/luminous_terra_snapper.png" onerror="this.onerror=null;this.src='/images/eggs/luminous_terra_snapper.png'" alt="Luminous Terra Snapper" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
                             <span class="font-display font-black text-base uppercase text-white">Luminous Terra Snapper</span>
-                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$2.5B/s</span>
+                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$2.5B/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Luminous Reroll Egg</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Glow-boosted Terra Snapper with massive passive cash output.</p>
+                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Luminous Reroll Egg (1%)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Glowing Eternal turtle variant yielding $2.5B/s base passive income.</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Luminous Banner • Eternal Tier</span>
+                            <span>1% Luminous Variant</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
                 </div>
-                <!-- Dreadscale -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Dreadscale" data-biome="Monster Egg" data-tier="s_plus" data-rarity="Monster" data-income="2000000000">
-                    <img src="/images/eggs/kraken.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="Dreadscale" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Glacierhorn Rhino" data-biome="Tundra (Zone 16 • 300B Speed)" data-tier="s_plus" data-rarity="Secret" data-income="2000000000">
+                    <img src="/images/pets/glacierhorn_rhino.png" onerror="this.onerror=null;this.src='/images/eggs/glacierhorn_rhino.png'" alt="Glacierhorn Rhino" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
-                            <span class="font-display font-black text-base uppercase text-white">Dreadscale</span>
-                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$2.0B/s</span>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Glacierhorn Rhino</span>
+                            <span class="bg-[#fbabff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$2.0B/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Monster &bull; Monster Egg</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Ancient reptilian beast from the Monster Egg with powerful base income.</p>
+                        <div class="text-[11px] font-mono text-[#fbabff] font-bold">Secret &bull; Tundra (Zone 16 • 300B Speed)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Armored frost rhino Secret actively spawning in Tundra nests at $2B/s base income.</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Monster Egg • High Scaling</span>
+                            <span>Live Radar Spawn</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Dreadscale" data-biome="Monster Egg (0.5%)" data-tier="s_plus" data-rarity="Divine" data-income="2000000000">
+                    <img src="/images/pets/dreadscale.png" onerror="this.onerror=null;this.src='/images/eggs/dreadscale.png'" alt="Dreadscale" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Dreadscale</span>
+                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$2.0B/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Monster Egg (0.5%)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Classic Kaiju Divine hatched from Monster Eggs.</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>0.5% Monster Hatch</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
@@ -740,156 +1102,192 @@
             </div>
         </div>
 
-        <!-- S TIER: GOD TIER -->
+        <!-- S TIER -->
         <div class="tier-group space-y-3" data-tier-group="s">
             <div class="flex items-center justify-between border-b-2 border-[#ff00ff] pb-1.5">
                 <div class="flex items-center gap-2">
                     <span class="bg-[#ff00ff] text-black font-display font-black text-xs px-2.5 py-0.5 border border-black shadow-[2px_2px_0px_#000]">S TIER</span>
-                    <span class="font-display font-black text-sm uppercase text-white tracking-wider">God Tier Powerhouses &bull; $880M/s to $1.8B/s</span>
+                    <span class="font-display font-black text-sm uppercase text-white tracking-wider">High-Value Endgame &bull; $880M/s to $1.8B/s</span>
                 </div>
-                <span class="text-xs font-mono text-[#ff00ff] font-bold">9 Pets</span>
+                <span class="text-xs font-mono text-[#ff00ff] font-bold">12 Pets</span>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 tier-card-container">
-                <!-- Equinox -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Equinox" data-biome="Angels & Demons (Zone 11)" data-tier="s" data-rarity="Eternal" data-income="1800000000">
-                    <img src="/images/eggs/equinox.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="Equinox" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Equinox" data-biome="Angels &amp; Demons (Zone 13 Shrine)" data-tier="s" data-rarity="Eternal" data-income="1800000000">
+                    <img src="/images/pets/equinox.png" onerror="this.onerror=null;this.src='/images/eggs/equinox.png'" alt="Equinox" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
                             <span class="font-display font-black text-base uppercase text-white">Equinox</span>
-                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$1.8B/s</span>
+                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$1.8B/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Angels & Demons (Zone 11)</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Supreme Eternal egg in Angels & Demons. 10 hours hatch time, massive passive earner.</p>
+                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Angels &amp; Demons (Zone 13 Shrine)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Dual-wing Secret Waterfall Fusion Shrine Eternal ($1.8B/s) crafted from Pegasus + Skeleton Horse.</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Zone 11 Nest • 10h Grow Time</span>
+                            <span>Pegasus + Skeleton Horse</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
                 </div>
-                <!-- Kitsune -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Kitsune" data-biome="Cherry Blossom (Zone 9)" data-tier="s" data-rarity="Divine" data-income="1800000000">
-                    <img src="/images/eggs/kitsune.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="Kitsune" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Kitsune" data-biome="Cherry Blossom (Zone 11 • 2.5B Speed)" data-tier="s" data-rarity="Divine" data-income="1800000000">
+                    <img src="/images/pets/kitsune.png" onerror="this.onerror=null;this.src='/images/eggs/kitsune.png'" alt="Kitsune" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
                             <span class="font-display font-black text-base uppercase text-white">Kitsune</span>
-                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$1.8B/s</span>
+                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$1.8B/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Cherry Blossom (Zone 9)</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">The iconic Celestial Nine-Tailed Fox. Highly sought after for player trading liquidity.</p>
+                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Cherry Blossom (Zone 11 • 2.5B Speed)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Beloved nine-tailed Cherry Blossom Divine yielding $1.8B/s with massive liquidity.</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Hatch Odds: 0.004% • High Demand</span>
+                            <span>2.5B Speed Nest</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
                 </div>
-                <!-- Luminous Electric Eel -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Luminous Electric Eel" data-biome="Luminous Reroll Egg" data-tier="s" data-rarity="Eternal" data-income="1750000000">
-                    <img src="/images/eggs/kraken.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="Luminous Electric Eel" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Luminous Electric Eel" data-biome="Luminous Reroll Egg (1%)" data-tier="s" data-rarity="Eternal" data-income="1750000000">
+                    <img src="/images/pets/luminous_electric_eel.png" onerror="this.onerror=null;this.src='/images/eggs/luminous_electric_eel.png'" alt="Luminous Electric Eel" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
                             <span class="font-display font-black text-base uppercase text-white">Luminous Electric Eel</span>
-                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$1.75B/s</span>
+                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$1.75B/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Luminous Reroll Egg</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">High-voltage aquatic variant with rapid income scaling.</p>
+                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Luminous Reroll Egg (1%)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Glowing Eternal serpent variant with strong trading stability.</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Luminous Banner • Eternal Multiplier</span>
+                            <span>1% Luminous Variant</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
                 </div>
-                <!-- Pegasus -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Pegasus" data-biome="Angels & Demons (Zone 11)" data-tier="s" data-rarity="Eternal" data-income="1300000000">
-                    <img src="/images/eggs/pegasus.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="Pegasus" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Shelltide Voyager" data-biome="Haunted Swamp (Halloween)" data-tier="s" data-rarity="Eternal" data-income="1600000000">
+                    <img src="/images/pets/shelltide_voyager.png" onerror="this.onerror=null;this.src='/images/eggs/shelltide_voyager.png'" alt="Shelltide Voyager" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Shelltide Voyager</span>
+                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$1.6B/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Haunted Swamp (Halloween)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Ghostly sea-turtle Eternal from the Halloween Haunted Swamp zone.</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>Event Eternal</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Mapleleaf Moose" data-biome="Turkey Takeover (Event)" data-tier="s" data-rarity="Eternal" data-income="1500000000">
+                    <img src="/images/pets/mapleleaf_moose.png" onerror="this.onerror=null;this.src='/images/eggs/mapleleaf_moose.png'" alt="Mapleleaf Moose" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Mapleleaf Moose</span>
+                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$1.5B/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Turkey Takeover (Event)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Seasonal autumn Eternal antler beast from Turkey Takeover.</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>22.5K Feathers Shop</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Pegasus" data-biome="Angels (Zone 13 • 20B Speed)" data-tier="s" data-rarity="Eternal" data-income="1300000000">
+                    <img src="/images/pets/pegasus.png" onerror="this.onerror=null;this.src='/images/eggs/pegasus.png'" alt="Pegasus" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
                             <span class="font-display font-black text-base uppercase text-white">Pegasus</span>
-                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$1.3B/s</span>
+                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$1.3B/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Angels & Demons (Zone 11)</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Eternal winged steed of the holy realm in Angels rotation.</p>
+                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Angels (Zone 13 • 20B Speed)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Winged Eternal steed from Angels. Essential fusion input for Equinox.</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Requires 20B Speed • Eternal Light</span>
+                            <span>Equinox Material</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
                 </div>
-                <!-- Skeleton Horse -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Skeleton Horse" data-biome="Angels & Demons (Zone 11)" data-tier="s" data-rarity="Eternal" data-income="1300000000">
-                    <img src="/images/eggs/skeleton_horse.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="Skeleton Horse" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Skeleton Horse" data-biome="Demons (Zone 13 • 20B Speed)" data-tier="s" data-rarity="Eternal" data-income="1300000000">
+                    <img src="/images/pets/skeleton_horse.png" onerror="this.onerror=null;this.src='/images/eggs/skeleton_horse.png'" alt="Skeleton Horse" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
                             <span class="font-display font-black text-base uppercase text-white">Skeleton Horse</span>
-                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$1.3B/s</span>
+                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$1.3B/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Angels & Demons (Zone 11)</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Eternal undead steed of the underworld in Demons rotation.</p>
+                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Demons (Zone 13 • 20B Speed)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Spectral Eternal steed from Demons. Pairs with Pegasus at the Shrine.</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Requires 20B Speed • Eternal Dark</span>
+                            <span>Equinox Material</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
                 </div>
-                <!-- Unicorn -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Unicorn" data-biome="Cosmic / Forest" data-tier="s" data-rarity="Divine" data-income="1000000000">
-                    <img src="/images/eggs/unicorn.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="Unicorn" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Aurora Stag" data-biome="Aliens (Zone 15 • 150B Speed)" data-tier="s" data-rarity="Secret" data-income="1200000000">
+                    <img src="/images/pets/aurora_stag.png" onerror="this.onerror=null;this.src='/images/eggs/aurora_stag.png'" alt="Aurora Stag" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Aurora Stag</span>
+                            <span class="bg-[#fbabff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$1.2B/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#fbabff] font-bold">Secret &bull; Aliens (Zone 15 • 150B Speed)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Luminous celestial Secret stag natively spawning in Alien Planet nests.</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>Live Radar Spawn</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Unicorn" data-biome="Cosmic (Zone 10 • 700M Speed)" data-tier="s" data-rarity="Divine" data-income="1000000000">
+                    <img src="/images/pets/unicorn.png" onerror="this.onerror=null;this.src='/images/eggs/unicorn.png'" alt="Unicorn" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
                             <span class="font-display font-black text-base uppercase text-white">Unicorn</span>
-                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$1.0B/s</span>
+                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$1.0B/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Cosmic / Forest</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Miraculous horned divine pet providing immense carry potential.</p>
+                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Divine &bull; Cosmic (Zone 10 • 700M Speed)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Iconic celestial Divine ($1B/s) from Cosmic nests and starter endgame trades.</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Hatch Odds: 0.004% • Top Starter Miracle</span>
+                            <span>Starter $1B Divine</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
                 </div>
-                <!-- Mecha Krakenoid -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Mecha Krakenoid" data-biome="Mecha Egg" data-tier="s" data-rarity="Monster" data-income="1000000000">
-                    <img src="/images/eggs/kraken.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="Mecha Krakenoid" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Mecha Krakenoid" data-biome="Mecha Egg (1% Reroll)" data-tier="s" data-rarity="Eternal" data-income="1000000000">
+                    <img src="/images/pets/mecha_krakenoid.png" onerror="this.onerror=null;this.src='/images/eggs/mecha_krakenoid.png'" alt="Mecha Krakenoid" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
                             <span class="font-display font-black text-base uppercase text-white">Mecha Krakenoid</span>
-                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$1.0B/s</span>
+                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$1.0B/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Monster &bull; Mecha Egg</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Mechanical deep sea creature fitted with cyber thrusters.</p>
+                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Mecha Egg (1% Reroll)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Mechanized Eternal Krakenoid hatched rarely from Mecha Eggs.</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Mecha Egg • Monster Tier</span>
+                            <span>1% Mecha Variant</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
                 </div>
-                <!-- Void Serpent -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Void Serpent" data-biome="Rift" data-tier="s" data-rarity="Eternal" data-income="900000000">
-                    <img src="/images/eggs/kraken.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="Void Serpent" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Void Serpent" data-biome="Rift Event (Riftbeasts)" data-tier="s" data-rarity="Eternal" data-income="900000000">
+                    <img src="/images/pets/void_serpent.png" onerror="this.onerror=null;this.src='/images/eggs/void_serpent.png'" alt="Void Serpent" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
                             <span class="font-display font-black text-base uppercase text-white">Void Serpent</span>
-                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$900M/s</span>
+                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$900M/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Rift</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Interdimensional void predator with rapid passive ticker scaling.</p>
+                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Rift Event (Riftbeasts)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Abyssal Eternal snake from Riftbeasts event eggs.</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Rift Dimension • Eternal Rarity</span>
+                            <span>0.5% Rift Hatch</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
                 </div>
-                <!-- Gorilla King -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Gorilla King" data-biome="Titan Temple (Zone 10)" data-tier="s" data-rarity="Eternal" data-income="880000000">
-                    <img src="/images/eggs/gorilla_king.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="Gorilla King" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Gorilla King" data-biome="Titan Temple (Zone 12 • 7B Speed)" data-tier="s" data-rarity="Eternal" data-income="880000000">
+                    <img src="/images/pets/gorilla_king.png" onerror="this.onerror=null;this.src='/images/eggs/gorilla_king.png'" alt="Gorilla King" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
                             <span class="font-display font-black text-base uppercase text-white">Gorilla King</span>
-                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$880M/s</span>
+                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$880M/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Titan Temple (Zone 10)</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Temple ruler with massive base income. Highest natural world Eternal drop.</p>
+                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Titan Temple (Zone 12 • 7B Speed)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Heavily traded Eternal boss ape from Titan Temple.</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Requires 15B Speed • Zone 10</span>
+                            <span>7B Speed Req</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
@@ -897,204 +1295,177 @@
             </div>
         </div>
 
-        <!-- A TIER: APEX MULTIPLIERS -->
+        <!-- A TIER -->
         <div class="tier-group space-y-3" data-tier-group="a">
             <div class="flex items-center justify-between border-b-2 border-[#4edea3] pb-1.5">
                 <div class="flex items-center gap-2">
                     <span class="bg-[#4edea3] text-black font-display font-black text-xs px-2.5 py-0.5 border border-black shadow-[2px_2px_0px_#000]">A TIER</span>
-                    <span class="font-display font-black text-sm uppercase text-white tracking-wider">Apex Multipliers &bull; $180M/s to $825M/s</span>
+                    <span class="font-display font-black text-sm uppercase text-white tracking-wider">Mid-Endgame Secrets &amp; Eternals &bull; $250M/s to $825M/s</span>
                 </div>
-                <span class="text-xs font-mono text-[#4edea3] font-bold">12 Pets</span>
+                <span class="text-xs font-mono text-[#4edea3] font-bold">11 Pets</span>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 tier-card-container">
-                <!-- Ringlord -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Ringlord" data-biome="Secret Chamber" data-tier="a" data-rarity="Secret" data-income="825000000">
-                    <img src="/images/eggs/kraken.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="Ringlord" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 tier-card-container">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Ringlord" data-biome="Event Exclusive" data-tier="a" data-rarity="Secret" data-income="825000000">
+                    <img src="/images/pets/ringlord.png" onerror="this.onerror=null;this.src='/images/eggs/ringlord.png'" alt="Ringlord" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
                             <span class="font-display font-black text-base uppercase text-white">Ringlord</span>
-                            <span class="bg-[#fbabff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$825M/s</span>
+                            <span class="bg-[#fbabff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$825M/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#fbabff] font-bold">Secret &bull; Secret Chamber</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Ancient ring guardian with astronomical secret payout.</p>
+                        <div class="text-[11px] font-mono text-[#fbabff] font-bold">Secret &bull; Event Exclusive</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Top mid-high Secret ($825M/s) prized across collectible trading lobbies.</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Secret Tier • Rare Room Drop</span>
+                            <span>High Collector Demand</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
                 </div>
-                <!-- Shattered Drake -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Shattered Drake" data-biome="Rift" data-tier="a" data-rarity="Eternal" data-income="800000000">
-                    <img src="/images/eggs/kraken.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="Shattered Drake" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Shattered Drake" data-biome="Rift Event (Shattered Rift)" data-tier="a" data-rarity="Eternal" data-income="800000000">
+                    <img src="/images/pets/shattered_drake.png" onerror="this.onerror=null;this.src='/images/eggs/shattered_drake.png'" alt="Shattered Drake" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
                             <span class="font-display font-black text-base uppercase text-white">Shattered Drake</span>
-                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$800M/s</span>
+                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$800M/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Rift</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Cosmic rift dragon with explosive passive scaling.</p>
+                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Rift Event (Shattered Rift)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Crystalline Eternal dragon from Shattered Rift hatches.</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Rift Dimension • Eternal Tier</span>
+                            <span>3.5% Rift Hatch</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
                 </div>
-                <!-- Terra Snapper -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Terra Snapper" data-biome="Luminous Egg" data-tier="a" data-rarity="Eternal" data-income="750000000">
-                    <img src="/images/eggs/kraken.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="Terra Snapper" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Cornuclaw" data-biome="Turkey Takeover (Event)" data-tier="a" data-rarity="Secret" data-income="800000000">
+                    <img src="/images/pets/cornuclaw.png" onerror="this.onerror=null;this.src='/images/eggs/cornuclaw.png'" alt="Cornuclaw" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Cornuclaw</span>
+                            <span class="bg-[#fbabff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$800M/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#fbabff] font-bold">Secret &bull; Turkey Takeover (Event)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Limited Secret from the November Turkey Shop rotation.</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>Event Secret</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Starry Fox" data-biome="Enchanted Forest (Zone 14 • 50B Speed)" data-tier="a" data-rarity="Secret" data-income="750000000">
+                    <img src="/images/pets/starry_fox.png" onerror="this.onerror=null;this.src='/images/eggs/starry_fox.png'" alt="Starry Fox" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Starry Fox</span>
+                            <span class="bg-[#fbabff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$750M/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#fbabff] font-bold">Secret &bull; Enchanted Forest (Zone 14 • 50B Speed)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">High-income Enchanted Forest Secret spawn ($750M/s) often tracked on EggStock.</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>Live Radar Spawn</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Terra Snapper" data-biome="Luminous Egg (6.5%)" data-tier="a" data-rarity="Eternal" data-income="750000000">
+                    <img src="/images/pets/terra_snapper.png" onerror="this.onerror=null;this.src='/images/eggs/terra_snapper.png'" alt="Terra Snapper" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
                             <span class="font-display font-black text-base uppercase text-white">Terra Snapper</span>
-                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$750M/s</span>
+                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$750M/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Luminous Egg</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Heavy earth snapping turtle with great base income.</p>
+                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Luminous Egg (6.5%)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Armored Eternal tortoise from standard Luminous Eggs.</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Luminous Egg • Eternal Multiplier</span>
+                            <span>6.5% Luminous Hatch</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
                 </div>
-                <!-- Mecha Crocodon -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Mecha Crocodon" data-biome="Mecha Egg" data-tier="a" data-rarity="Monster" data-income="680000000">
-                    <img src="/images/eggs/kraken.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="Mecha Crocodon" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Oni Tiger" data-biome="Cherry Blossom (Zone 11 • 2.5B Speed)" data-tier="a" data-rarity="Eternal" data-income="600000000">
+                    <img src="/images/pets/oni_tiger.png" onerror="this.onerror=null;this.src='/images/eggs/oni_tiger.png'" alt="Oni Tiger" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
-                            <span class="font-display font-black text-base uppercase text-white">Mecha Crocodon</span>
-                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$680M/s</span>
-                        </div>
-                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Monster &bull; Mecha Egg</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Augmented cyber predator from the Monster Egg.</p>
-                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Monster Egg • High Base Payout</span>
-                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Oni Tiger -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Oni Tiger" data-biome="Cherry Blossom (Zone 9)" data-tier="a" data-rarity="Eternal" data-income="600000000">
-                    <img src="/images/eggs/kraken.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="Oni Tiger" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
-                    <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
                             <span class="font-display font-black text-base uppercase text-white">Oni Tiger</span>
-                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$600M/s</span>
+                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$600M/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Cherry Blossom (Zone 9)</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Demon tiger with ferocious speed & income boosts.</p>
+                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Cherry Blossom (Zone 11 • 2.5B Speed)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Fierce Cherry Blossom Eternal ($600M/s) with fast liquidity.</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Cherry Blossom • High Speed Scaling</span>
+                            <span>Live Radar Spawn</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
                 </div>
-                <!-- Ember Dragon -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Ember Dragon" data-biome="Event Banner" data-tier="a" data-rarity="Event" data-income="600000000">
-                    <img src="/images/eggs/kraken.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="Ember Dragon" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Ember Dragon" data-biome="Dragon Lair Event" data-tier="a" data-rarity="Secret" data-income="600000000">
+                    <img src="/images/pets/ember_dragon.png" onerror="this.onerror=null;this.src='/images/eggs/ember_dragon.png'" alt="Ember Dragon" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
                             <span class="font-display font-black text-base uppercase text-white">Ember Dragon</span>
-                            <span class="bg-[#fbff00] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$600M/s</span>
+                            <span class="bg-[#fbabff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$600M/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#fbff00] font-bold">Event &bull; Event Banner</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Limited event dragon with soaring trading value.</p>
+                        <div class="text-[11px] font-mono text-[#fbabff] font-bold">Secret &bull; Dragon Lair Event</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Blazing Secret dragon featured during special Dragon event spawns.</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Event Banner • High Trading Payout</span>
+                            <span>Limited Event Secret</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
                 </div>
-                <!-- World Eater -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="World Eater" data-biome="Rift" data-tier="a" data-rarity="Eternal" data-income="500000000">
-                    <img src="/images/eggs/kraken.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="World Eater" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Centaur" data-biome="Angels (Zone 13 • 20B Speed)" data-tier="a" data-rarity="Secret" data-income="350000000">
+                    <img src="/images/pets/centaur.png" onerror="this.onerror=null;this.src='/images/eggs/centaur.png'" alt="Centaur" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
-                            <span class="font-display font-black text-base uppercase text-white">World Eater</span>
-                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$500M/s</span>
-                        </div>
-                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Rift</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Dimensional behemoth capable of devouring realms.</p>
-                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Rift Dimension • Eternal Payout</span>
-                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Krakenoid -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Krakenoid" data-biome="Monster Egg" data-tier="a" data-rarity="Monster" data-income="500000000">
-                    <img src="/images/eggs/kraken.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="Krakenoid" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
-                    <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
-                            <span class="font-display font-black text-base uppercase text-white">Krakenoid</span>
-                            <span class="bg-[#00f0ff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$500M/s</span>
-                        </div>
-                        <div class="text-[11px] font-mono text-[#00f0ff] font-bold">Monster &bull; Monster Egg</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Terrifying tentacled creature from the Monster Egg.</p>
-                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Monster Egg • High Multiplier</span>
-                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Centaur -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Centaur" data-biome="Angels (Zone 11)" data-tier="a" data-rarity="Secret" data-income="350000000">
-                    <img src="/images/eggs/kraken.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="Centaur" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
-                    <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
                             <span class="font-display font-black text-base uppercase text-white">Centaur</span>
-                            <span class="bg-[#fbabff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$350M/s</span>
+                            <span class="bg-[#fbabff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$350M/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#fbabff] font-bold">Secret &bull; Angels (Zone 11)</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Secret Light warrior in the Update 4 Angels rotation.</p>
+                        <div class="text-[11px] font-mono text-[#fbabff] font-bold">Secret &bull; Angels (Zone 13 • 20B Speed)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Frequent Angels Secret spawn ($350M/s) in Zone 13 rotations.</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Secret Light • 20B Speed Req</span>
+                            <span>Live Radar Spawn</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
                 </div>
-                <!-- RazorFang -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="RazorFang" data-biome="Demons (Zone 11)" data-tier="a" data-rarity="Secret" data-income="350000000">
-                    <img src="/images/eggs/kraken.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="RazorFang" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="RazorFang" data-biome="Demons (Zone 13 • 20B Speed)" data-tier="a" data-rarity="Secret" data-income="350000000">
+                    <img src="/images/pets/razorfang.png" onerror="this.onerror=null;this.src='/images/eggs/razorfang.png'" alt="RazorFang" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
                             <span class="font-display font-black text-base uppercase text-white">RazorFang</span>
-                            <span class="bg-[#fbabff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$350M/s</span>
+                            <span class="bg-[#fbabff] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$350M/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#fbabff] font-bold">Secret &bull; Demons (Zone 11)</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Secret Dark predator in the Update 4 Demons rotation.</p>
+                        <div class="text-[11px] font-mono text-[#fbabff] font-bold">Secret &bull; Demons (Zone 13 • 20B Speed)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">High-frequency Demons Secret drop mirrored against Centaur.</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Secret Dark • 20B Speed Req</span>
+                            <span>Live Radar Spawn</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
                 </div>
-                <!-- Eternal Lunar Dragon -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Eternal Lunar Dragon" data-biome="Cosmic (Zone 8)" data-tier="a" data-rarity="Eternal" data-income="250000000">
-                    <img src="/images/eggs/kraken.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="Eternal Lunar Dragon" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Ghost Reaper" data-biome="Graveyard (Halloween Event)" data-tier="a" data-rarity="Eternal" data-income="300000000">
+                    <img src="/images/pets/ghost_reaper.png" onerror="this.onerror=null;this.src='/images/eggs/ghost_reaper.png'" alt="Ghost Reaper" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
                     <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-black text-base uppercase text-white">Ghost Reaper</span>
+                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$300M/s</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Graveyard (Halloween Event)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Spooky Halloween Graveyard Eternal with strong seasonal collector value.</p>
+                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
+                            <span>Limited Event Eternal</span>
+                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Eternal Lunar Dragon" data-biome="Cosmic (Zone 10 • 700M Speed)" data-tier="a" data-rarity="Eternal" data-income="250000000">
+                    <img src="/images/pets/eternal_lunar_dragon.png" onerror="this.onerror=null;this.src='/images/eggs/eternal_lunar_dragon.png'" alt="Eternal Lunar Dragon" width="56" height="56" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
                             <span class="font-display font-black text-base uppercase text-white">Eternal Lunar Dragon</span>
-                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$250M/s</span>
+                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black shrink-0">$250M/s</span>
                         </div>
-                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Cosmic (Zone 8)</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Celestial dragon of the outer cosmic void.</p>
+                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Cosmic (Zone 10 • 700M Speed)</div>
+                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Regularly tracked Cosmic Eternal dragon stepping-stone to billion-speed zones.</p>
                         <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Zone 8 • Cosmic Void Egg</span>
-                            <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Mosasaurus -->
-                <div class="pet-card neo-card p-4 flex gap-3.5 items-start bg-[#131722] border-2 border-black" data-name="Mosasaurus" data-biome="Prehistoric (Zone 7)" data-tier="a" data-rarity="Eternal" data-income="180000000">
-                    <img src="/images/eggs/kraken.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="Mosasaurus" class="w-14 h-14 object-contain bg-[#0a0d14] rounded border-2 border-black p-1 shrink-0" loading="lazy" decoding="async">
-                    <div class="flex-1 space-y-1">
-                        <div class="flex items-center justify-between">
-                            <span class="font-display font-black text-base uppercase text-white">Mosasaurus</span>
-                            <span class="bg-[#4edea3] text-black font-mono font-black text-[10px] px-2 py-0.5 border border-black">$180M/s</span>
-                        </div>
-                        <div class="text-[11px] font-mono text-[#4edea3] font-bold">Eternal &bull; Prehistoric (Zone 7)</div>
-                        <p class="text-[11px] text-slate-300 font-sans leading-snug">Ancient sea predator with high income scaling.</p>
-                        <div class="pt-1.5 border-t border-slate-800 flex justify-between text-[10px] font-mono text-slate-400">
-                            <span>Prehistoric • 1 in ~2,560 Hatch</span>
+                            <span>Live Radar Spawn</span>
                             <a href="/#drops" class="text-[#00f0ff] underline font-bold">Track Live &rarr;</a>
                         </div>
                     </div>
@@ -1107,122 +1478,142 @@
             <div class="flex items-center justify-between border-b-2 border-[#fbff00] pb-1.5">
                 <div class="flex items-center gap-2">
                     <span class="bg-[#fbff00] text-black font-display font-black text-xs px-2.5 py-0.5 border border-black shadow-[2px_2px_0px_#000]">B &amp; C TIER</span>
-                    <span class="font-display font-black text-sm uppercase text-white tracking-wider">Early to Mid-Game &bull; $15M/s to $225M/s</span>
+                    <span class="font-display font-black text-sm uppercase text-white tracking-wider">Core Progression Spawns &bull; $15M/s to $225M/s</span>
                 </div>
-                <span class="text-xs font-mono text-[#fbff00] font-bold">14 Pets</span>
+                <span class="text-xs font-mono text-[#fbff00] font-bold">12 Pets</span>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 text-xs font-mono tier-card-container">
-                <div class="pet-card neo-card p-2.5 bg-[#131722] space-y-1" data-name="Gargoyle" data-biome="Demons (Zone 11)" data-tier="b" data-rarity="Secret" data-income="225000000">
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold text-white text-xs">Gargoyle</span>
-                        <span class="bg-[#fbabff] text-black text-[9px] font-mono font-bold px-1.5 py-0.2">$225M/s</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs font-mono tier-card-container">
+                <div class="pet-card neo-card p-2.5 bg-[#131722] flex gap-2.5 items-start" data-name="Gargoyle" data-biome="Demons (Zone 13 • 20B Speed)" data-tier="b" data-rarity="Secret" data-income="225000000">
+                    <img src="/images/pets/gargoyle.png" onerror="this.onerror=null;this.src='/images/eggs/gargoyle.png'" alt="Gargoyle" width="44" height="44" class="w-11 h-11 object-contain bg-[#0a0d14] rounded border border-black p-0.5 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 min-w-0 space-y-0.5">
+                        <div class="flex justify-between items-center gap-1">
+                            <span class="font-bold text-white text-xs truncate">Gargoyle</span>
+                            <span class="bg-[#fbabff] text-black text-[9px] font-mono font-bold px-1.5 py-0.2 shrink-0">$225M/s</span>
+                        </div>
+                        <div class="text-[10px] font-mono text-[#fbabff] truncate">Secret &bull; Demons (Zone 13 • 20B Speed)</div>
+                        <p class="text-[10px] text-slate-300 leading-snug">Secret stone gargoyle in the Demons rotation.</p>
                     </div>
-                    <div class="text-[10px] font-mono text-[#fbabff]">Secret &bull; Demons (Zone 11)</div>
-                    <p class="text-[10px] text-slate-300 leading-snug">Secret stone gargoyle in the Demons rotation.</p>
                 </div>
-                <div class="pet-card neo-card p-2.5 bg-[#131722] space-y-1" data-name="Pure Jellyfish" data-biome="Angels (Zone 11)" data-tier="b" data-rarity="Secret" data-income="225000000">
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold text-white text-xs">Pure Jellyfish</span>
-                        <span class="bg-[#fbabff] text-black text-[9px] font-mono font-bold px-1.5 py-0.2">$225M/s</span>
+                <div class="pet-card neo-card p-2.5 bg-[#131722] flex gap-2.5 items-start" data-name="Pure Jellyfish" data-biome="Angels (Zone 13 • 20B Speed)" data-tier="b" data-rarity="Secret" data-income="225000000">
+                    <img src="/images/pets/pure_jellyfish.png" onerror="this.onerror=null;this.src='/images/eggs/pure_jellyfish.png'" alt="Pure Jellyfish" width="44" height="44" class="w-11 h-11 object-contain bg-[#0a0d14] rounded border border-black p-0.5 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 min-w-0 space-y-0.5">
+                        <div class="flex justify-between items-center gap-1">
+                            <span class="font-bold text-white text-xs truncate">Pure Jellyfish</span>
+                            <span class="bg-[#fbabff] text-black text-[9px] font-mono font-bold px-1.5 py-0.2 shrink-0">$225M/s</span>
+                        </div>
+                        <div class="text-[10px] font-mono text-[#fbabff] truncate">Secret &bull; Angels (Zone 13 • 20B Speed)</div>
+                        <p class="text-[10px] text-slate-300 leading-snug">Glowing Secret jellyfish in the Angels rotation.</p>
                     </div>
-                    <div class="text-[10px] font-mono text-[#fbabff]">Secret &bull; Angels (Zone 11)</div>
-                    <p class="text-[10px] text-slate-300 leading-snug">Secret glowing jellyfish in the Angels rotation.</p>
                 </div>
-                <div class="pet-card neo-card p-2.5 bg-[#131722] space-y-1" data-name="Mutant Shark" data-biome="Titan Temple" data-tier="b" data-rarity="Secret" data-income="215000000">
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold text-white text-xs">Mutant Shark</span>
-                        <span class="bg-[#fbabff] text-black text-[9px] font-mono font-bold px-1.5 py-0.2">$215M/s</span>
+                <div class="pet-card neo-card p-2.5 bg-[#131722] flex gap-2.5 items-start" data-name="Mutant Shark" data-biome="Titan Temple (Zone 12)" data-tier="b" data-rarity="Secret" data-income="215000000">
+                    <img src="/images/pets/mutant_shark.png" onerror="this.onerror=null;this.src='/images/eggs/mutant_shark.png'" alt="Mutant Shark" width="44" height="44" class="w-11 h-11 object-contain bg-[#0a0d14] rounded border border-black p-0.5 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 min-w-0 space-y-0.5">
+                        <div class="flex justify-between items-center gap-1">
+                            <span class="font-bold text-white text-xs truncate">Mutant Shark</span>
+                            <span class="bg-[#fbabff] text-black text-[9px] font-mono font-bold px-1.5 py-0.2 shrink-0">$215M/s</span>
+                        </div>
+                        <div class="text-[10px] font-mono text-[#fbabff] truncate">Secret &bull; Titan Temple (Zone 12)</div>
+                        <p class="text-[10px] text-slate-300 leading-snug">High-demand Secret shark from Titan Temple.</p>
                     </div>
-                    <div class="text-[10px] font-mono text-[#fbabff]">Secret &bull; Titan Temple</div>
-                    <p class="text-[10px] text-slate-300 leading-snug">High-demand Secret pet from Titan Temple guardian.</p>
                 </div>
-                <div class="pet-card neo-card p-2.5 bg-[#131722] space-y-1" data-name="Electric Eel" data-biome="Luminous Egg" data-tier="b" data-rarity="Secret" data-income="200000000">
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold text-white text-xs">Electric Eel</span>
-                        <span class="bg-[#fbabff] text-black text-[9px] font-mono font-bold px-1.5 py-0.2">$200M/s</span>
+                <div class="pet-card neo-card p-2.5 bg-[#131722] flex gap-2.5 items-start" data-name="Electric Eel" data-biome="Luminous Egg" data-tier="b" data-rarity="Secret" data-income="200000000">
+                    <img src="/images/pets/electric_eel.png" onerror="this.onerror=null;this.src='/images/eggs/electric_eel.png'" alt="Electric Eel" width="44" height="44" class="w-11 h-11 object-contain bg-[#0a0d14] rounded border border-black p-0.5 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 min-w-0 space-y-0.5">
+                        <div class="flex justify-between items-center gap-1">
+                            <span class="font-bold text-white text-xs truncate">Electric Eel</span>
+                            <span class="bg-[#fbabff] text-black text-[9px] font-mono font-bold px-1.5 py-0.2 shrink-0">$200M/s</span>
+                        </div>
+                        <div class="text-[10px] font-mono text-[#fbabff] truncate">Secret &bull; Luminous Egg</div>
+                        <p class="text-[10px] text-slate-300 leading-snug">Electrified Secret hatch from Luminous Eggs.</p>
                     </div>
-                    <div class="text-[10px] font-mono text-[#fbabff]">Secret &bull; Luminous Egg</div>
-                    <p class="text-[10px] text-slate-300 leading-snug">Secret shock creature from Luminous Egg.</p>
                 </div>
-                <div class="pet-card neo-card p-2.5 bg-[#131722] space-y-1" data-name="El Maja" data-biome="Abyss Ocean (Zone 6)" data-tier="b" data-rarity="Eternal" data-income="130000000">
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold text-white text-xs">El Maja</span>
-                        <span class="bg-[#4edea3] text-black text-[9px] font-mono font-bold px-1.5 py-0.2">$130M/s</span>
+                <div class="pet-card neo-card p-2.5 bg-[#131722] flex gap-2.5 items-start" data-name="Mosasaurus" data-biome="Prehistoric (Zone 8 • 18M Speed)" data-tier="b" data-rarity="Eternal" data-income="180000000">
+                    <img src="/images/pets/mosasaurus.png" onerror="this.onerror=null;this.src='/images/eggs/mosasaurus.png'" alt="Mosasaurus" width="44" height="44" class="w-11 h-11 object-contain bg-[#0a0d14] rounded border border-black p-0.5 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 min-w-0 space-y-0.5">
+                        <div class="flex justify-between items-center gap-1">
+                            <span class="font-bold text-white text-xs truncate">Mosasaurus</span>
+                            <span class="bg-[#4edea3] text-black text-[9px] font-mono font-bold px-1.5 py-0.2 shrink-0">$180M/s</span>
+                        </div>
+                        <div class="text-[10px] font-mono text-[#4edea3] truncate">Eternal &bull; Prehistoric (Zone 8 • 18M Speed)</div>
+                        <p class="text-[10px] text-slate-300 leading-snug">Apex aquatic dinosaur Eternal in Prehistoric canyon.</p>
                     </div>
-                    <div class="text-[10px] font-mono text-[#4edea3]">Eternal &bull; Abyss Ocean (Zone 6)</div>
-                    <p class="text-[10px] text-slate-300 leading-snug">Deep trench apex guardian pet.</p>
                 </div>
-                <div class="pet-card neo-card p-2.5 bg-[#131722] space-y-1" data-name="Void Dragon" data-biome="Event Banner" data-tier="b" data-rarity="Event" data-income="120000000">
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold text-white text-xs">Void Dragon</span>
-                        <span class="bg-[#fbff00] text-black text-[9px] font-mono font-bold px-1.5 py-0.2">$120M/s</span>
+                <div class="pet-card neo-card p-2.5 bg-[#131722] flex gap-2.5 items-start" data-name="El Maja" data-biome="Abyss Ocean (Zone 7)" data-tier="b" data-rarity="Eternal" data-income="130000000">
+                    <img src="/images/pets/el_maja.png" onerror="this.onerror=null;this.src='/images/eggs/el_maja.png'" alt="El Maja" width="44" height="44" class="w-11 h-11 object-contain bg-[#0a0d14] rounded border border-black p-0.5 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 min-w-0 space-y-0.5">
+                        <div class="flex justify-between items-center gap-1">
+                            <span class="font-bold text-white text-xs truncate">El Maja</span>
+                            <span class="bg-[#4edea3] text-black text-[9px] font-mono font-bold px-1.5 py-0.2 shrink-0">$130M/s</span>
+                        </div>
+                        <div class="text-[10px] font-mono text-[#4edea3] truncate">Eternal &bull; Abyss Ocean (Zone 7)</div>
+                        <p class="text-[10px] text-slate-300 leading-snug">Deep ocean trench Eternal beast.</p>
                     </div>
-                    <div class="text-[10px] font-mono text-[#fbff00]">Event &bull; Event Banner</div>
-                    <p class="text-[10px] text-slate-300 leading-snug">Event dragon from limited rift banners.</p>
                 </div>
-                <div class="pet-card neo-card p-2.5 bg-[#131722] space-y-1" data-name="Strawberry Elephant" data-biome="Brainrot Egg" data-tier="b" data-rarity="Brainrot" data-income="110000000">
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold text-white text-xs">Strawberry Elephant</span>
-                        <span class="bg-[#ff00ff] text-black text-[9px] font-mono font-bold px-1.5 py-0.2">$110M/s</span>
+                <div class="pet-card neo-card p-2.5 bg-[#131722] flex gap-2.5 items-start" data-name="Lava Dragon" data-biome="Volcano (Zone 6 • 700K Speed)" data-tier="c" data-rarity="Eternal" data-income="100000000">
+                    <img src="/images/pets/lava_dragon.png" onerror="this.onerror=null;this.src='/images/eggs/lava_dragon.png'" alt="Lava Dragon" width="44" height="44" class="w-11 h-11 object-contain bg-[#0a0d14] rounded border border-black p-0.5 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 min-w-0 space-y-0.5">
+                        <div class="flex justify-between items-center gap-1">
+                            <span class="font-bold text-white text-xs truncate">Lava Dragon</span>
+                            <span class="bg-[#4edea3] text-black text-[9px] font-mono font-bold px-1.5 py-0.2 shrink-0">$100M/s</span>
+                        </div>
+                        <div class="text-[10px] font-mono text-[#4edea3] truncate">Eternal &bull; Volcano (Zone 6 • 700K Speed)</div>
+                        <p class="text-[10px] text-slate-300 leading-snug">Fiery Volcano Eternal dragon with solid mid-game returns.</p>
                     </div>
-                    <div class="text-[10px] font-mono text-[#ff00ff]">Brainrot &bull; Brainrot Egg</div>
-                    <p class="text-[10px] text-slate-300 leading-snug">Viral meme pet from the special Brainrot Egg.</p>
                 </div>
-                <div class="pet-card neo-card p-2.5 bg-[#131722] space-y-1" data-name="Lava Dragon" data-biome="Volcano (Zone 5)" data-tier="b" data-rarity="Eternal" data-income="100000000">
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold text-white text-xs">Lava Dragon</span>
-                        <span class="bg-[#4edea3] text-black text-[9px] font-mono font-bold px-1.5 py-0.2">$100M/s</span>
+                <div class="pet-card neo-card p-2.5 bg-[#131722] flex gap-2.5 items-start" data-name="Phoenix" data-biome="Volcano (Zone 6 • 700K Speed)" data-tier="c" data-rarity="Eternal" data-income="85000000">
+                    <img src="/images/pets/phoenix.png" onerror="this.onerror=null;this.src='/images/eggs/phoenix.png'" alt="Phoenix" width="44" height="44" class="w-11 h-11 object-contain bg-[#0a0d14] rounded border border-black p-0.5 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 min-w-0 space-y-0.5">
+                        <div class="flex justify-between items-center gap-1">
+                            <span class="font-bold text-white text-xs truncate">Phoenix</span>
+                            <span class="bg-[#4edea3] text-black text-[9px] font-mono font-bold px-1.5 py-0.2 shrink-0">$85M/s</span>
+                        </div>
+                        <div class="text-[10px] font-mono text-[#4edea3] truncate">Eternal &bull; Volcano (Zone 6 • 700K Speed)</div>
+                        <p class="text-[10px] text-slate-300 leading-snug">Immortal firebird Eternal from Volcano nests.</p>
                     </div>
-                    <div class="text-[10px] font-mono text-[#4edea3]">Eternal &bull; Volcano (Zone 5)</div>
-                    <p class="text-[10px] text-slate-300 leading-snug">Fiery volcano ruler with steady mid-game returns.</p>
                 </div>
-                <div class="pet-card neo-card p-2.5 bg-[#131722] space-y-1" data-name="Drilla" data-biome="Event Banner" data-tier="b" data-rarity="Event" data-income="100000000">
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold text-white text-xs">Drilla</span>
-                        <span class="bg-[#fbff00] text-black text-[9px] font-mono font-bold px-1.5 py-0.2">$100M/s</span>
+                <div class="pet-card neo-card p-2.5 bg-[#131722] flex gap-2.5 items-start" data-name="Ice Dragon" data-biome="Snow (Zone 5 • 170K Speed)" data-tier="c" data-rarity="Eternal" data-income="65000000">
+                    <img src="/images/pets/ice_dragon.png" onerror="this.onerror=null;this.src='/images/eggs/ice_dragon.png'" alt="Ice Dragon" width="44" height="44" class="w-11 h-11 object-contain bg-[#0a0d14] rounded border border-black p-0.5 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 min-w-0 space-y-0.5">
+                        <div class="flex justify-between items-center gap-1">
+                            <span class="font-bold text-white text-xs truncate">Ice Dragon</span>
+                            <span class="bg-[#4edea3] text-black text-[9px] font-mono font-bold px-1.5 py-0.2 shrink-0">$65M/s</span>
+                        </div>
+                        <div class="text-[10px] font-mono text-[#4edea3] truncate">Eternal &bull; Snow (Zone 5 • 170K Speed)</div>
+                        <p class="text-[10px] text-slate-300 leading-snug">Classic glacial Eternal dragon from Snow peak.</p>
                     </div>
-                    <div class="text-[10px] font-mono text-[#fbff00]">Event &bull; Event Banner</div>
-                    <p class="text-[10px] text-slate-300 leading-snug">Mechanical drilling pet from limited drops.</p>
                 </div>
-                <div class="pet-card neo-card p-2.5 bg-[#131722] space-y-1" data-name="Phoenix" data-biome="Volcano (Zone 5)" data-tier="c" data-rarity="Eternal" data-income="85000000">
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold text-white text-xs">Phoenix</span>
-                        <span class="bg-[#4edea3] text-black text-[9px] font-mono font-bold px-1.5 py-0.2">$85M/s</span>
+                <div class="pet-card neo-card p-2.5 bg-[#131722] flex gap-2.5 items-start" data-name="Cosmic Dragon" data-biome="Cosmic (Zone 10 • 700M Speed)" data-tier="c" data-rarity="Secret" data-income="60000000">
+                    <img src="/images/pets/cosmic_dragon.png" onerror="this.onerror=null;this.src='/images/eggs/cosmic_dragon.png'" alt="Cosmic Dragon" width="44" height="44" class="w-11 h-11 object-contain bg-[#0a0d14] rounded border border-black p-0.5 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 min-w-0 space-y-0.5">
+                        <div class="flex justify-between items-center gap-1">
+                            <span class="font-bold text-white text-xs truncate">Cosmic Dragon</span>
+                            <span class="bg-[#fbabff] text-black text-[9px] font-mono font-bold px-1.5 py-0.2 shrink-0">$60M/s</span>
+                        </div>
+                        <div class="text-[10px] font-mono text-[#fbabff] truncate">Secret &bull; Cosmic (Zone 10 • 700M Speed)</div>
+                        <p class="text-[10px] text-slate-300 leading-snug">Glowing star dragon Secret in Cosmic zone.</p>
                     </div>
-                    <div class="text-[10px] font-mono text-[#4edea3]">Eternal &bull; Volcano (Zone 5)</div>
-                    <p class="text-[10px] text-slate-300 leading-snug">Immortal firebird egg from the Volcano nest.</p>
                 </div>
-                <div class="pet-card neo-card p-2.5 bg-[#131722] space-y-1" data-name="Ice Dragon" data-biome="Snow (Zone 3)" data-tier="c" data-rarity="Eternal" data-income="65000000">
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold text-white text-xs">Ice Dragon</span>
-                        <span class="bg-[#4edea3] text-black text-[9px] font-mono font-bold px-1.5 py-0.2">$65M/s</span>
+                <div class="pet-card neo-card p-2.5 bg-[#131722] flex gap-2.5 items-start" data-name="T-Rex" data-biome="Prehistoric (Zone 8 • 18M Speed)" data-tier="c" data-rarity="Secret" data-income="25000000">
+                    <img src="/images/pets/trex.png" onerror="this.onerror=null;this.src='/images/eggs/trex.png'" alt="T-Rex" width="44" height="44" class="w-11 h-11 object-contain bg-[#0a0d14] rounded border border-black p-0.5 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 min-w-0 space-y-0.5">
+                        <div class="flex justify-between items-center gap-1">
+                            <span class="font-bold text-white text-xs truncate">T-Rex</span>
+                            <span class="bg-[#fbabff] text-black text-[9px] font-mono font-bold px-1.5 py-0.2 shrink-0">$25M/s</span>
+                        </div>
+                        <div class="text-[10px] font-mono text-[#fbabff] truncate">Secret &bull; Prehistoric (Zone 8 • 18M Speed)</div>
+                        <p class="text-[10px] text-slate-300 leading-snug">Prehistoric Secret apex carnivore.</p>
                     </div>
-                    <div class="text-[10px] font-mono text-[#4edea3]">Eternal &bull; Snow (Zone 3)</div>
-                    <p class="text-[10px] text-slate-300 leading-snug">Glacial apex dragon from the frozen peak.</p>
                 </div>
-                <div class="pet-card neo-card p-2.5 bg-[#131722] space-y-1" data-name="Cosmic Dragon" data-biome="Cosmic (Zone 8)" data-tier="c" data-rarity="Secret" data-income="60000000">
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold text-white text-xs">Cosmic Dragon</span>
-                        <span class="bg-[#fbabff] text-black text-[9px] font-mono font-bold px-1.5 py-0.2">$60M/s</span>
+                <div class="pet-card neo-card p-2.5 bg-[#131722] flex gap-2.5 items-start" data-name="Kraken" data-biome="Abyss Ocean (Zone 7 • 2.5M Speed)" data-tier="c" data-rarity="Secret" data-income="15000000">
+                    <img src="/images/pets/kraken.png" onerror="this.onerror=null;this.src='/images/eggs/kraken.png'" alt="Kraken" width="44" height="44" class="w-11 h-11 object-contain bg-[#0a0d14] rounded border border-black p-0.5 shrink-0" loading="lazy" decoding="async">
+                    <div class="flex-1 min-w-0 space-y-0.5">
+                        <div class="flex justify-between items-center gap-1">
+                            <span class="font-bold text-white text-xs truncate">Kraken</span>
+                            <span class="bg-[#fbabff] text-black text-[9px] font-mono font-bold px-1.5 py-0.2 shrink-0">$15M/s</span>
+                        </div>
+                        <div class="text-[10px] font-mono text-[#fbabff] truncate">Secret &bull; Abyss Ocean (Zone 7 • 2.5M Speed)</div>
+                        <p class="text-[10px] text-slate-300 leading-snug">Deep ocean guardian Secret drop.</p>
                     </div>
-                    <div class="text-[10px] font-mono text-[#fbabff]">Secret &bull; Cosmic (Zone 8)</div>
-                    <p class="text-[10px] text-slate-300 leading-snug">Glowing star dragon egg in the outer cosmic void.</p>
-                </div>
-                <div class="pet-card neo-card p-2.5 bg-[#131722] space-y-1" data-name="T-Rex" data-biome="Prehistoric (Zone 7)" data-tier="c" data-rarity="Secret" data-income="25000000">
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold text-white text-xs">T-Rex</span>
-                        <span class="bg-[#fbabff] text-black text-[9px] font-mono font-bold px-1.5 py-0.2">$25M/s</span>
-                    </div>
-                    <div class="text-[10px] font-mono text-[#fbabff]">Secret &bull; Prehistoric (Zone 7)</div>
-                    <p class="text-[10px] text-slate-300 leading-snug">Prehistoric apex carnivore egg.</p>
-                </div>
-                <div class="pet-card neo-card p-2.5 bg-[#131722] space-y-1" data-name="Kraken" data-biome="Abyss Ocean (Zone 6)" data-tier="c" data-rarity="Secret" data-income="15000000">
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold text-white text-xs">Kraken</span>
-                        <span class="bg-[#fbabff] text-black text-[9px] font-mono font-bold px-1.5 py-0.2">$15M/s</span>
-                    </div>
-                    <div class="text-[10px] font-mono text-[#fbabff]">Secret &bull; Abyss Ocean (Zone 6)</div>
-                    <p class="text-[10px] text-slate-300 leading-snug">Legendary deep abyss ocean guardian nest egg.</p>
                 </div>
             </div>
         </div>
@@ -1283,7 +1674,7 @@
                 <span class="bg-[#fbff00] text-black text-[9px] font-black px-1.5 py-0.2 uppercase border border-black shadow-[1px_1px_0px_#000]">LIVE</span>
             </div>
             <p class="text-slate-400 text-xs leading-relaxed font-sans">
-                EggStock is the #1 real-time telemetry engine and stock tracker for the Roblox hit game <strong>Steal An Egg</strong>. We provide sub-second spawn predictions, live drop feeds across 11 biomes, verified drop chances, and comprehensive community guides.
+                EggStock is the #1 real-time telemetry engine and stock tracker for the Roblox hit game <strong>Steal An Egg</strong>. We provide sub-second spawn predictions, live drop feeds across all 16 worlds, verified drop chances, and comprehensive community guides.
             </p>
             <div class="pt-2 border-t border-slate-800 text-[11px] text-slate-500 font-sans leading-normal">
                 <p><strong>Disclaimer:</strong> EggStock is an independent fan community tool. Not affiliated with, endorsed by, or sponsored by Roblox Corporation.</p>
@@ -1298,7 +1689,7 @@
                 <li><a href="/chat" class="hover:text-[#00ff66] transition-colors font-bold text-[#00ff66]">💬 Live Community Chat (100% Ad-Free)</a></li>
                 <li><a href="/tier-list" class="hover:text-[#00f0ff] transition-colors font-bold text-white">Egg Tier List &amp; Values</a></li>
                 <li><a href="/codes" class="hover:text-[#fbff00] transition-colors font-bold text-[#fbff00]">Steal An Egg Codes</a></li>
-                <li><a href="/event" class="hover:text-[#fbff00] transition-colors">Update 5 Event Hub</a></li>
+                <li><a href="/event" class="hover:text-[#fbff00] transition-colors">Update 17 Event Hub</a></li>
                 <li><a href="/#calculator" class="hover:text-[#00f0ff] transition-colors">Hatch Odds Calculator</a></li>
                 <li><a href="/faq" class="hover:text-[#00f0ff] transition-colors">Frequently Asked Questions</a></li>
             </ul>
